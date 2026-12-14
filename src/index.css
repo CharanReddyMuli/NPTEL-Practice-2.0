@@ -99,15 +99,9 @@ button, a, select, input { -webkit-tap-highlight-color: transparent; }
 .ambience-fireflies i { top: 105%; background: #b59b22; width: 4px; height: 4px; border-radius: 50%; box-shadow: 0 0 12px 3px #eab30850; animation-name: drift-up; }
 .dark .ambience-fireflies i { background: #fde68a; }
 .ambience-bubbles i { top: 105%; border: 1px solid #818cf870; background: #a5b4fc10; border-radius: 50%; width: calc(var(--size) * 3); height: calc(var(--size) * 3); animation-name: drift-up; }
-/* Keep reading surfaces neutral; difficulty is communicated by the badge. */
+/* Keep reading surfaces neutral. */
 .quiz-card { background-color: #fff; color: #111827; border-color: #d1d5db; }
 .dark .quiz-card { background-color: #111827; color: #f9fafb; border-color: #4b5563; }
-.difficulty-badge { display: inline-flex; align-items: center; gap: 8px; text-transform: capitalize; border: 1px solid currentColor; border-radius: 30px; padding: 4px 10px; font-size: 11px; margin-bottom: 12px; color: #166534; }
-[data-difficulty="medium"] .difficulty-badge { color: #92400e; }
-[data-difficulty="hard"] .difficulty-badge { color: #be123c; }
-.dark .difficulty-badge { color: #86efac; }
-.dark [data-difficulty="medium"] .difficulty-badge { color: #fde68a; }
-.dark [data-difficulty="hard"] .difficulty-badge { color: #fda4af; }
 @keyframes drift-down { from { transform: translate3d(0, -30px, 0) rotate(0); } to { transform: translate3d(var(--drift), calc(100vh + 60px), 0) rotate(420deg); } }
 @keyframes drift-up { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 15%, 80% { opacity: .6; } 100% { transform: translate3d(var(--drift), -115vh, 0); opacity: 0; } }
 @keyframes breathe { 50% { transform: scale(1.15); } }

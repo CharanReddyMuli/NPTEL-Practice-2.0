@@ -74,7 +74,6 @@ export default function QuizScreen({ file, shuffleOnStart, showExplanations, onE
     )
   }
 
-  const difficulty = q.text.match(/\[(easy|medium|hard)\]/i)?.[1].toLowerCase()
   const progress = Math.round(((index + (answered ? 1 : 0)) / total) * 100)
   const style = (label: string) => {
     if (!answered) return 'opt-enter border-gray-300 dark:border-gray-500 bg-gray-50 text-gray-900 dark:bg-gray-800 dark:text-gray-100 hover:border-indigo-500 hover:bg-indigo-50 dark:hover:border-indigo-400 dark:hover:bg-gray-700 hover:-translate-y-0.5'
@@ -85,7 +84,7 @@ export default function QuizScreen({ file, shuffleOnStart, showExplanations, onE
 
   return (
     <main className="flex min-h-screen items-center justify-center px-4 py-8">
-      <div data-difficulty={difficulty} className="quiz-card w-full max-w-2xl rounded-2xl border border-gray-200 bg-white p-6 shadow-md dark:border-gray-800 dark:bg-gray-900 sm:p-8">
+      <div className="quiz-card w-full max-w-2xl rounded-2xl border border-gray-200 bg-white p-6 shadow-md dark:border-gray-800 dark:bg-gray-900 sm:p-8">
         {!storageOK && <p role="status" className="mb-3 text-sm text-amber-600">Storage is unavailable. Keep this tab open to retain progress.</p>}
         {review && <p className="mb-2 text-sm font-semibold text-indigo-500">Mistake review · explanations included</p>}
         <p className="mb-1 truncate text-xs font-medium uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
@@ -103,7 +102,6 @@ export default function QuizScreen({ file, shuffleOnStart, showExplanations, onE
 
         {/* key = question index, so each new question slides in */}
         <div key={index} className="q-enter">
-          {difficulty && <span className="difficulty-badge">{difficulty} <span aria-hidden="true">·</span> {difficulty === 'easy' ? 'Build confidence' : difficulty === 'medium' ? 'Find your stride' : 'Take the challenge'}</span>}
           <h2 className="whitespace-pre-wrap text-lg font-semibold leading-relaxed text-gray-900 dark:text-gray-50 sm:text-xl">{q.text}</h2>
 
           <div className="mt-6 space-y-2.5">
