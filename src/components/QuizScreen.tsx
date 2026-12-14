@@ -83,10 +83,10 @@ export default function QuizScreen({ file, shuffleOnStart, showExplanations, onE
   const difficulty = q.text.match(/\[(easy|medium|hard)\]/i)?.[1].toLowerCase()
   const progress = Math.round(((index + (answered ? 1 : 0)) / total) * 100)
   const style = (label: string) => {
-    if (!answered) return 'opt-enter border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:border-indigo-400 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/40 hover:-translate-y-0.5'
-    if (label === q.answer) return 'opt-correct border-green-500 bg-green-50 dark:bg-green-950/50 text-green-900 dark:text-green-100'
-    if (label === selected) return 'opt-wrong border-red-500 bg-red-50 dark:bg-red-950/50 text-red-900 dark:text-red-100'
-    return 'border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 opacity-60'
+    if (!answered) return 'opt-enter border-gray-300 dark:border-gray-500 bg-gray-50 text-gray-900 dark:bg-gray-800 dark:text-gray-100 hover:border-indigo-500 hover:bg-indigo-50 dark:hover:border-indigo-400 dark:hover:bg-gray-700 hover:-translate-y-0.5'
+    if (label === q.answer) return 'opt-correct border-green-500 bg-green-50 dark:bg-green-950 text-green-900 dark:text-green-100'
+    if (label === selected) return 'opt-wrong border-red-500 bg-red-50 dark:bg-red-950 text-red-900 dark:text-red-100'
+    return 'border-gray-300 dark:border-gray-500 bg-gray-50 text-gray-900 dark:bg-gray-800 dark:text-gray-100'
   }
 
   return (
@@ -116,7 +116,7 @@ export default function QuizScreen({ file, shuffleOnStart, showExplanations, onE
         {/* key = question index, so each new question slides in */}
         <div key={index} className="q-enter">
           {difficulty && <span className="difficulty-badge">{difficulty} <span aria-hidden="true">·</span> {difficulty === 'easy' ? 'Build confidence' : difficulty === 'medium' ? 'Find your stride' : 'Take the challenge'}</span>}
-          <h2 className="whitespace-pre-wrap text-lg font-medium leading-relaxed sm:text-xl">{q.text}</h2>
+          <h2 className="whitespace-pre-wrap text-lg font-semibold leading-relaxed text-gray-900 dark:text-gray-50 sm:text-xl">{q.text}</h2>
 
           <div className="mt-6 space-y-2.5">
             {q.options.map((o, i) => (
@@ -139,7 +139,7 @@ export default function QuizScreen({ file, shuffleOnStart, showExplanations, onE
             {selected === q.answer ? '✓ Correct — nicely done!' : `✕ Incorrect. Correct answer: ${q.answer}) ${q.options.find(o => o.label === q.answer)?.text}`}
           </div>}
           {answered && (showExplanations || review) && q.explanation && (
-            <p className="expl-enter mt-5 whitespace-pre-wrap rounded-xl bg-gray-50 p-4 text-sm leading-relaxed text-gray-700 dark:bg-gray-800/60 dark:text-gray-300">{q.explanation}</p>
+            <p className="expl-enter mt-5 whitespace-pre-wrap rounded-xl border border-gray-300 bg-gray-50 p-4 text-base leading-relaxed text-gray-900 dark:border-gray-500 dark:bg-gray-800 dark:text-gray-100">{q.explanation}</p>
           )}
         </div>
 
