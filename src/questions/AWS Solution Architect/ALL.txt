@@ -1,0 +1,1399 @@
+Q: [Easy] Which course outcome best demonstrates the work of an AWS solutions architect?
+A) Select the highest-performance instance for every workload
+B) Justify a design against business and technical requirements
+C) Minimize the bill before identifying availability needs
+ANSWER: B
+EXPLANATION: An architect translates constraints such as availability and budget into service choices. A design review should explain why those choices satisfy the workload.
+
+Q: [Easy] A developer installs a custom operating system and web server on EC2. Which service model applies?
+A) SaaS
+B) PaaS
+C) IaaS
+ANSWER: C
+EXPLANATION: EC2 supplies virtual infrastructure. The developer controls the guest OS, runtime and application, which distinguishes this arrangement from a managed platform.
+
+Q: [Easy] Cafe staff use a finished online payroll application through a browser. Which model describes what they consume?
+A) Private hardware hosting
+B) IaaS
+C) SaaS
+ANSWER: C
+EXPLANATION: The staff consume application functionality. The provider operates the application and its underlying platform.
+
+Q: [Easy] Which AWS interface lets a student inspect a bucket visually without writing commands?
+A) AWS Management Console
+B) AWS CLI
+C) AWS SDK for Python
+ANSWER: A
+EXPLANATION: The console offers a graphical interface. The CLI accepts commands and an SDK exposes functions to application code.
+
+Q: [Medium] A cafe keeps its order database in its own data centre and connects it to a web tier in AWS. Which deployment model is this?
+A) Hybrid
+B) Entirely cloud based
+C) Entirely on premises
+ANSWER: A
+EXPLANATION: The application integrates local and cloud resources. Classify the complete deployment by where its components operate.
+
+Q: [Medium] A Python checkout application must read an object directly inside its request handler. Which choice avoids starting a separate command process?
+A) A saved console bookmark
+B) AWS SDK for Python
+C) An AWS CLI subprocess
+ANSWER: B
+EXPLANATION: An SDK makes service calls from the running program and returns structured results. A CLI subprocess adds another process and output parsing.
+
+Q: [Medium] A lab requires the same sequence of AWS operations from a shell script on ten workstations. Which interface fits directly?
+A) Console Home
+B) A graphical infrastructure map
+C) AWS CLI
+ANSWER: C
+EXPLANATION: The CLI exposes AWS operations as shell commands. A script can repeat the sequence with different parameters and check each exit status.
+
+Q: [Medium] A bakery replaces a large upfront server purchase with hourly capacity and benefits from AWS buying hardware in bulk. Which two advantages apply?
+A) Variable expense and economies of scale
+B) Faster launches and geographic redundancy
+C) Global reach and reduced network latency
+ANSWER: A
+EXPLANATION: Usage charges replace capital investment. Aggregated demand across customers gives the provider purchasing economies beyond those of one bakery.
+
+Q: [Hard] The cafe launches a trial overseas in minutes, adjusts capacity to orders and stops maintaining its own server room. Which set accounts for all three changes?
+A) Global reach and agility, less capacity guessing, and reduced data centre work
+B) Fixed regional capacity, hardware ownership and longer procurement cycles
+C) Bulk purchasing, fixed peak provisioning and local maintenance
+ANSWER: A
+EXPLANATION: Rapid expansion illustrates global deployment and speed. Adjusting resources reduces capacity forecasting risk, while AWS operates the facilities.
+
+Q: [Hard] A mock SAA-C03 blueprint lists secure, resilient and high-performing architectures. Which remaining design domain covers eliminating waste in the cafe deployment?
+A) Operational excellence
+B) Cost-optimized architectures
+C) Sustainability
+ANSWER: B
+EXPLANATION: SAA-C03 groups design decisions into four domains. Operational excellence and sustainability are Well-Architected pillars, while cost optimization completes this exam list.
+
+Q: [Easy] On the AWS infrastructure map, what does a geographic area such as Asia Pacific (Mumbai) represent?
+A) An edge cache
+B) A Region
+C) A single server room
+ANSWER: B
+EXPLANATION: A Region is a geographic deployment area containing multiple Availability Zones. Its name identifies a broader location than an individual facility.
+
+Q: [Easy] Two servers must remain in one Region but occupy separate infrastructure failure domains. Which boundary should separate them?
+A) Availability Zones
+B) Object prefixes
+C) IAM groups
+ANSWER: A
+EXPLANATION: Availability Zones provide physically separate infrastructure within a Region. Logical names and permissions cannot isolate a power failure.
+
+Q: [Easy] Which component normally serves a cached CloudFront image close to a viewer?
+A) An EBS volume
+B) An EC2 placement group
+C) An edge location
+ANSWER: C
+EXPLANATION: CloudFront uses points of presence to serve cached content. A cache hit can avoid the trip back to the origin.
+
+Q: [Medium] A studio needs supported EC2 compute near a particular city, closer than the parent Region. Which infrastructure extension should it investigate?
+A) CloudFront cache alone
+B) Another security group
+C) AWS Local Zone
+ANSWER: C
+EXPLANATION: A Local Zone places selected resources near a metropolitan area. An edge cache can accelerate delivery but cannot host the requested EC2 instance.
+
+Q: [Medium] A team sees three AZs in a Region on the map. What should it conclude about the number of physical data centres?
+A) There are exactly three
+B) All three AZs share one building
+C) There are at least three, possibly more
+ANSWER: C
+EXPLANATION: Each AZ contains one or more discrete data centres. Counting AZs establishes a lower bound without revealing the exact facility count.
+
+Q: [Medium] A required instance family is unavailable in the nearest Region. What should the architect compare first among legally eligible alternatives?
+A) The number of IAM users
+B) Regional service and instance availability
+C) The length of each Region code
+ANSWER: B
+EXPLANATION: A Region must offer the required resources before latency or price can make it viable. Availability can vary across Regions and zones.
+
+Q: [Medium] A cafe serves customers in Chennai. Two compliant Regions offer the same services and price. Which measurement best guides an interactive checkout deployment?
+A) Number of edge sites worldwide
+B) Round-trip time from representative customers
+C) Distance from the developer's home
+ANSWER: B
+EXPLANATION: Checkout involves requests and responses. Measuring the customer network path captures routing effects that a map alone misses.
+
+Q: [Medium] An architect changes the console Region and an EC2 instance disappears from the list. What should be checked first?
+A) The instance list in the original Region
+B) The account root password
+C) The nearest CloudFront cache
+ANSWER: A
+EXPLANATION: EC2 inventory is regional. Changing the console selection changes the view and leaves the running instance in its launch Region.
+
+Q: [Hard] Policy limits storage to country X and checkout latency to 50 ms. Which Region qualifies if all offer the required services?
+A) In X, 42 ms, moderate price
+B) In X, 65 ms, lowest domestic price
+C) Outside X, 18 ms, lowest price
+ANSWER: A
+EXPLANATION: Both constraints are mandatory. The overseas option violates residency and the cheaper domestic option exceeds the latency ceiling.
+
+Q: [Hard] An application must continue after losing an entire AWS Region. Which design provides the necessary geographic separation?
+A) A second Region with usable data and tested failover
+B) Two AZs with automatic failover in the original Region
+C) Three racks with independent local backups in one AZ
+ANSWER: A
+EXPLANATION: An outage affecting all zones defeats a single-Region deployment. The second Region needs data and a verified way to receive traffic.
+
+Q: [Hard] A global site caches photos successfully, yet personalized uncached requests remain slow abroad. What best explains the difference?
+A) Each edge location runs a full application replica
+B) Caching moves the database into every Local Zone
+C) Dynamic requests still travel to the distant origin
+ANSWER: C
+EXPLANATION: A nearby cache shortens the path for reusable responses. Requests requiring fresh computation can still depend on the origin's location.
+
+Q: [Very Hard / Tricky] Two eligible Regions cost $0.08 and $0.10 per compute hour. Monthly transfer costs are $55 and $20 respectively. For 1,000 hours with identical latency, which costs less?
+A) The first by $20
+B) The second by $15
+C) The second by $35
+ANSWER: B
+EXPLANATION: The first totals $80 + $55 = $135. The second totals $100 + $20 = $120. Comparing compute rates alone reverses the result.
+
+Q: [Easy] Which AWS resource offers structured questions for reviewing a workload against the six architectural pillars?
+A) AWS CLI command history
+B) EC2 launch wizard
+C) AWS Well-Architected Tool
+ANSWER: C
+EXPLANATION: The tool records review answers, identifies risks and suggests improvements. A launch wizard configures individual resources.
+
+Q: [Easy] A team documents repeatable deployments and learns from failed changes. Which pillar most directly addresses these practices?
+A) Operational excellence
+B) Sustainability
+C) Performance efficiency
+ANSWER: A
+EXPLANATION: Operational excellence covers running and improving workloads. Repeatable changes and learning from incidents improve day-to-day operations.
+
+Q: [Easy] Which pillar focuses on protecting information and controlling who can access it?
+A) Cost optimization
+B) Security
+C) Reliability
+ANSWER: B
+EXPLANATION: Security includes identity, access and data protection. A highly available application may still expose information if permissions are excessive.
+
+Q: [Medium] A cafeteria separates browser presentation, order processing and persistent data. Which architecture pattern is this?
+A) Three-tier architecture
+B) Geographic replication
+C) Single-tier deployment
+ANSWER: A
+EXPLANATION: Each tier has a separate responsibility and can evolve independently. The tier count describes responsibilities rather than geographic placement.
+
+Q: [Medium] A service must recover from component failure within minutes. Which pillar should guide recovery testing?
+A) Sustainability
+B) Cost optimization
+C) Reliability
+ANSWER: C
+EXPLANATION: Reliability addresses correct operation and recovery from disruption. Recovery drills establish whether the design meets its recovery target.
+
+Q: [Medium] A team compares processor families to reduce response time at a fixed request rate. Which pillar drives this experiment?
+A) Operational excellence
+B) Security
+C) Performance efficiency
+ANSWER: C
+EXPLANATION: Performance efficiency concerns choosing and using resources that meet workload demands. Latency under a controlled load is the relevant measurement.
+
+Q: [Medium] An architect tracks energy and resource consumption per completed order even when the monthly bill stays fixed. Which pillar is the primary focus?
+A) Sustainability
+B) Cost optimization
+C) Reliability
+ANSWER: A
+EXPLANATION: Sustainability measures environmental impact per unit of work. The bill can stay constant while resource consumption changes.
+
+Q: [Medium] A team finds idle development servers billed all weekend. Its sole objective is to cut unnecessary spending. Which pillar applies?
+A) Cost optimization
+B) Reliability
+C) Security
+ANSWER: A
+EXPLANATION: Stopping unused capacity aligns spending with business value. The stated success measure is money saved.
+
+Q: [Hard] A cafe replicates its web tier across AZs, but every order requires one application server in AZ A. Which improvement directly removes that dependency?
+A) Add two web servers in AZ B
+B) Add a healthy application target in AZ B and route around failures
+C) Increase the memory of the existing application server
+ANSWER: B
+EXPLANATION: Every request still passes through the single application server. A second reachable target lets the application tier survive loss of AZ A.
+
+Q: [Hard] A team cannot predict festival traffic. Which pair follows general AWS design principles before launch?
+A) Test only a small sample and freeze the design
+B) Buy fixed peak capacity and skip load testing
+C) Test at production scale and adjust capacity from measurements
+ANSWER: C
+EXPLANATION: Realistic tests reveal bottlenecks and guide capacity decisions. Repeatable measurements support changes as demand evolves.
+
+Q: [Hard] Engineers want to recreate a test environment repeatedly and verify recovery when one component fails. Which plan fits both goals?
+A) Record screenshots and wait for an outage
+B) Automate the build and conduct controlled failure drills
+C) Increase instance size and review only invoices
+ANSWER: B
+EXPLANATION: Automation makes environments reproducible. Controlled drills test recovery assumptions before an actual incident exposes them.
+
+Q: [Very Hard / Tricky] A review marks all application tiers redundant. Sessions live only in each web server's memory. A healthy replacement receives a user's next request after failure. What remains at risk?
+A) Availability of every replacement server
+B) Continuity of that user's session
+C) Persistence of all unrelated database records
+ANSWER: B
+EXPLANATION: A replacement can accept traffic yet lack the previous server's session state. Storing session data in a resilient shared tier lets another server continue the interaction.
+
+Q: [Easy] Who replaces a failed physical disk in an AWS-operated EC2 host?
+A) The IAM group administrator
+B) AWS
+C) The instance owner
+ANSWER: B
+EXPLANATION: AWS maintains the physical infrastructure. Customers manage the resources and software they deploy on it.
+
+Q: [Easy] Who installs guest OS updates on a self-managed EC2 web server?
+A) The processor manufacturer
+B) The customer
+C) AWS data centre staff
+ANSWER: B
+EXPLANATION: EC2 gives customers control of the guest system. That control includes maintaining its packages and patches.
+
+Q: [Easy] Which step adds another verification factor to root sign-in?
+A) Rename the account
+B) Create an IAM group
+C) Enable MFA for root
+ANSWER: C
+EXPLANATION: MFA requires additional proof of identity beyond a password. A group changes permissions for its members.
+
+Q: [Medium] A team moves from self-managed EC2 to a PaaS offering that patches its managed runtime. Which task still belongs to the team?
+A) Patching the managed runtime under that agreement
+B) Replacing host network cards
+C) Correcting defects in its application code
+ANSWER: C
+EXPLANATION: The platform takes over specified runtime maintenance. The customer still owns its code and application configuration.
+
+Q: [Medium] An S3 bucket contains private student records. Who must decide which staff may read them?
+A) The bucket owner
+B) AWS facilities staff
+C) The hardware supplier
+ANSWER: A
+EXPLANATION: AWS operates the storage infrastructure. The customer defines legitimate readers and implements access policies.
+
+Q: [Medium] A standalone account owner has enabled root MFA. Which practice is appropriate for routine administration?
+A) Create permanent root keys for every script
+B) Use a separate authorized identity with limited permissions
+C) Share root sign-in among administrators
+ANSWER: B
+EXPLANATION: Routine work should use individually accountable identities with appropriate permissions. Reserve root for tasks requiring its authority.
+
+Q: [Medium] What happens when a basic CloudWatch estimated-charge alarm enters ALARM with an email notification configured and confirmed?
+A) It imposes a spending ceiling
+B) It terminates every instance
+C) It sends an alert
+ANSWER: C
+EXPLANATION: The threshold triggers the configured notification. Resources can continue accruing charges until someone or an automation acts.
+
+Q: [Hard] Billing alerts are enabled, but an engineer in Mumbai cannot find the AWS estimated charges metric. Where should the engineer look?
+A) Only the Region with the highest charges
+B) US East (N. Virginia)
+C) Each AZ separately
+ANSWER: B
+EXPLANATION: CloudWatch publishes billing metrics in us-east-1. Their scope can include worldwide charges even though the metric appears in one Region.
+
+Q: [Hard] A self-managed server runs an outdated Apache package and its physical host needs firmware maintenance. Which assignment is correct?
+A) Customer handles Apache, AWS handles physical firmware
+B) AWS handles both because EC2 is rented
+C) AWS handles Apache, customer handles physical firmware
+ANSWER: A
+EXPLANATION: Apache is customer-installed guest software. The firmware belongs to the physical infrastructure operated by AWS.
+
+Q: [Very Hard / Tricky] A vendor promises automatic platform patching. The customer grants every employee access to confidential reports. Which conclusion follows under shared responsibility?
+A) The customer must narrow report permissions
+B) Platform patching transfers access decisions to AWS
+C) Root MFA automatically limits employee access
+ANSWER: A
+EXPLANATION: Patching and authorization solve different problems. A managed platform can be fully patched while customer-defined permissions still expose reports.
+
+Q: [Easy] Which IAM identity represents an individual with its own optional console password?
+A) IAM user
+B) Managed policy
+C) IAM user group
+ANSWER: A
+EXPLANATION: An IAM user can have sign-in credentials. A group collects users and a policy describes permissions.
+
+Q: [Easy] Which IAM feature lets a lab instructor assign the same permissions to several IAM users at once?
+A) Policy condition
+B) User group
+C) Access key
+ANSWER: B
+EXPLANATION: Attach a policy to a group and add the students as members. Each student continues to sign in individually.
+
+Q: [Easy] Which JSON policy element specifies whether a statement allows or denies a request?
+A) Action
+B) Resource
+C) Effect
+ANSWER: C
+EXPLANATION: Effect takes Allow or Deny. Action identifies the requested operation and Resource identifies its target.
+
+Q: [Medium] An administrator wants a minimum length for IAM user console passwords. Which control should be configured?
+A) EC2 key pair
+B) Account IAM password policy
+C) S3 bucket policy
+ANSWER: B
+EXPLANATION: The account password policy governs IAM user password complexity. Access keys and SSH keys use separate mechanisms.
+
+Q: [Medium] In an IAM statement permitting s3:GetObject on one image, where does s3:GetObject belong?
+A) Resource
+B) Action
+C) Condition
+ANSWER: B
+EXPLANATION: Action names the service operation. The object's ARN belongs in Resource and optional tests belong in Condition.
+
+Q: [Medium] A policy must apply only when a request meets a specified context test. Which element carries the test?
+A) Sid
+B) Version
+C) Condition
+ANSWER: C
+EXPLANATION: Condition compares request context with policy values. Sid labels a statement and Version selects the policy language version.
+
+Q: [Medium] A university wants one editable policy reused by five groups. Which type gives the university centralized control over its contents?
+A) Customer managed policy
+B) Five inline policies
+C) AWS managed policy edited by the university
+ANSWER: A
+EXPLANATION: A customer managed policy can be attached repeatedly and updated centrally. AWS controls the contents of AWS managed policies.
+
+Q: [Medium] A permission must be embedded in one IAM user and disappear when that user is deleted. Which policy fits?
+A) Inline policy
+B) AWS managed policy
+C) Standalone customer managed policy
+ANSWER: A
+EXPLANATION: An inline policy has a one-to-one relationship with its identity. Standalone policies have an independent lifecycle.
+
+Q: [Medium] A new IAM user signs in successfully but cannot list EC2 instances. No permissions have been assigned. What explains the result?
+A) Console access automatically includes EC2 read access
+B) Authentication succeeded but authorization is missing
+C) The password must be invalid
+ANSWER: B
+EXPLANATION: A valid password establishes identity. The operation still needs an applicable permission because requests start with implicit denial.
+
+Q: [Hard] A policy allows s3:GetObject for arn:aws:s3:::menus/public/*. Which object matches that resource pattern?
+A) menus-archive bucket, key public/june.pdf
+B) menus bucket, key private/public/june.pdf
+C) menus bucket, key public/june.pdf
+ANSWER: C
+EXPLANATION: The bucket name and beginning of the key must match exactly. The wildcard covers only the suffix after public/.
+
+Q: [Hard] A student can retrieve a known object but cannot list the bucket. Which additional action and resource address the missing permission?
+A) s3:ListBucket on the object ARN
+B) s3:GetObject on the bucket ARN
+C) s3:ListBucket on the bucket ARN
+ANSWER: C
+EXPLANATION: Listing operates on the bucket itself. Reading a known key is an object operation with a different action and ARN.
+
+Q: [Hard] A user belongs to Readers and Uploaders. One allows reading a key and the other allows writing it. No other controls apply. What can the user do?
+A) Read and write
+B) Only read
+C) Neither until both groups allow both operations
+ANSWER: A
+EXPLANATION: Applicable identity permissions combine across memberships. Each action needs an allow, which can come from a different group.
+
+Q: [Hard] A teaching assistant wants all members of two groups to receive one new permission without nesting groups or duplicating policy text. What works?
+A) Attach one managed policy to both groups
+B) Assign a password to a parent group
+C) Add one group as a member of the other
+ANSWER: A
+EXPLANATION: IAM groups contain users and cannot be nested. A reusable managed policy gives both sets of users the same additional permission.
+
+Q: [Very Hard / Tricky] The only allow for a user requires aws:MultiFactorAuthPresent to be true. The request context contains false. No explicit deny exists. What is the result?
+A) Access because the user has registered MFA
+B) Explicit denial from the failed condition
+C) Implicit denial
+ANSWER: C
+EXPLANATION: A false condition makes this allow inapplicable. Registering a device does not establish that a particular session passed MFA, and no deny statement matched.
+
+Q: [Easy] Which AWS service issues temporary security credentials when AssumeRole succeeds?
+A) Amazon ECR
+B) Amazon EFS
+C) AWS STS
+ANSWER: C
+EXPLANATION: Security Token Service returns a time-limited credential set for the assumed role. The caller uses it to make authorized requests.
+
+Q: [Easy] Which role document identifies principals permitted to assume the role?
+A) Password policy
+B) Billing policy
+C) Trust policy
+ANSWER: C
+EXPLANATION: A trust policy defines who may enter the role. Permissions policies govern what the resulting session can do.
+
+Q: [Easy] What container associates an IAM role with an EC2 instance?
+A) AMI snapshot
+B) Instance profile
+C) Placement group
+ANSWER: B
+EXPLANATION: An instance profile carries a role for EC2. The image supplies software and placement affects physical location.
+
+Q: [Medium] An application signs requests with a temporary access key ID and secret key. Which additional STS value must accompany them?
+A) SSH private key
+B) Session token
+C) IAM user password
+ANSWER: B
+EXPLANATION: STS credentials include a session token. Omitting it leaves the temporary credential set incomplete.
+
+Q: [Medium] Employees want to use their existing corporate identity provider for AWS access. Which approach avoids a separate IAM user per employee?
+A) A common root access key
+B) Identity federation into roles
+C) A shared IAM console password
+ANSWER: B
+EXPLANATION: Federation uses identity assertions from a trusted provider. Employees receive temporary role sessions mapped to their responsibilities.
+
+Q: [Medium] A cafe instance assumes its role successfully but is denied a required read. Which document should grant the read action?
+A) Role permissions policy
+B) Account password policy
+C) Role trust policy alone
+ANSWER: A
+EXPLANATION: Successful assumption establishes who is using the role. The role still needs authorization for the target operation.
+
+Q: [Medium] A role issues credentials valid for one hour. An application caches them permanently. What change prevents predictable failures after expiry?
+A) Increase the IAM password length
+B) Use an SDK credential provider that refreshes role credentials
+C) Save the first session token in the AMI
+ANSWER: B
+EXPLANATION: Role credentials expire. A supported provider can retrieve replacement credentials before the current ones become unusable.
+
+Q: [Medium] A project lead may create roles but must set a ceiling on the identity permissions those roles can receive. Which feature fits?
+A) Permissions boundary
+B) Instance profile
+C) User group membership
+ANSWER: A
+EXPLANATION: A boundary limits the permissions identity policies can grant. It supplies no independent allow, so each role still needs its own permissions.
+
+Q: [Medium] A role should be assumable by the EC2 service. Which principal belongs in its trust policy in standard AWS Regions?
+A) The instance's public IPv4 address
+B) s3.amazonaws.com
+C) ec2.amazonaws.com
+ANSWER: C
+EXPLANATION: EC2 assumes the role as a service principal. A network address identifies a location and cannot represent that service in Principal.
+
+Q: [Hard] A user in account A needs to assume a role in account B. Which combination establishes standard cross-account authorization?
+A) B grants the role administrator permissions but trusts only EC2
+B) A grants S3 access and B provides an instance profile
+C) A allows sts:AssumeRole on the role and B trusts the caller
+ANSWER: C
+EXPLANATION: The source account authorizes the user to call AssumeRole. The destination trust policy must also accept that caller.
+
+Q: [Hard] A role policy allows read and write. Its boundary allows read and delete. With no other grants or denies, which actions are effective?
+A) Read only
+B) Read and delete
+C) Read, write and delete
+ANSWER: A
+EXPLANATION: The identity grant and boundary intersect. Write falls outside the ceiling and delete lacks an identity grant.
+
+Q: [Hard] A user can upload objects directly, then assumes a read-only role. Which permissions apply to a request signed using the new role credentials?
+A) The union of the user's and role's grants
+B) The user's upload permission alone
+C) Only the read-only role session permissions
+ANSWER: C
+EXPLANATION: The request is made as the role session. The original user's identity permissions do not carry over into that session.
+
+Q: [Hard] A role allows all actions on a bucket, but the bucket policy explicitly denies that role's delete request. What happens?
+A) The broader role allow wins
+B) The most recently edited policy wins
+C) The delete is denied
+ANSWER: C
+EXPLANATION: An applicable explicit deny overrides an allow. Evaluation depends on matching statements, independent of editing order.
+
+Q: [Hard] A developer can launch EC2 and assume a role personally but cannot assign that existing role to EC2. The profile and trust are correct. Which caller permission should be checked?
+A) iam:PassRole
+B) s3:ListBucket
+C) sts:GetCallerIdentity
+ANSWER: A
+EXPLANATION: Passing a role to a service requires iam:PassRole on the role. Assuming it personally is a separate authorization decision.
+
+Q: [Very Hard / Tricky] An IAM user in the same account receives a bucket policy grant directly to its user ARN. A boundary omits that action but contains no deny. No other restrictions apply. What happens?
+A) The direct user grant can allow access
+B) The bucket policy must be attached to a group
+C) The boundary omission is an explicit deny
+ANSWER: A
+EXPLANATION: A same-account resource grant directly to an IAM user ARN can bypass an implicit boundary denial. An applicable explicit deny would still prevail.
+
+Q: [Very Hard / Tricky] A same-account bucket policy grants access to a role ARN, not a session ARN. The role boundary omits that action. With no other grants, what follows?
+A) The role ARN behaves exactly like a direct session grant
+B) Access is denied by the boundary limit
+C) The trust policy supplies the missing action
+ANSWER: B
+EXPLANATION: A resource grant to the role ARN remains subject to its permissions boundary. Direct grants to particular session principals have different evaluation rules.
+
+Q: [Hard] A contractor should assume a role only when supplying an agreed external ID. Where should the account owner enforce this requirement?
+A) A tag on the contractor's EC2 image
+B) A condition in the role trust policy
+C) An inline policy granting the role S3 access
+ANSWER: B
+EXPLANATION: The external ID is evaluated during role assumption. A trust condition can reject the request before any session receives permissions.
+
+Q: [Easy] Which principle grants a lab student only the actions needed for the assigned exercise?
+A) Least privilege
+B) Universal administration
+C) Shared ownership of root credentials
+ANSWER: A
+EXPLANATION: Least privilege limits actions, resources and conditions to the task. It reduces the impact of mistakes.
+
+Q: [Easy] Which IAM download summarizes password, MFA and access key status for users across an account?
+A) Credential report
+B) EC2 instance inventory
+C) S3 object list
+ANSWER: A
+EXPLANATION: The credential report provides account-wide credential metadata. It helps identify unused keys and users without MFA.
+
+Q: [Medium] In the IAM lab, a user should inspect EC2 instances but never start or stop them. Which group fits?
+A) EC2 full-access group
+B) S3 upload-only group
+C) EC2 describe-only group
+ANSWER: C
+EXPLANATION: Describe actions support inspection. Start and stop are separate actions that a read-only exercise does not require.
+
+Q: [Medium] A company wants to identify S3 policies that grant access outside its trusted organization. Which tool should it configure?
+A) IAM credential report
+B) IAM Access Analyzer
+C) IAM password policy
+ANSWER: B
+EXPLANATION: An external access analyzer evaluates supported resource policies against a zone of trust. Credential age alone cannot identify external sharing.
+
+Q: [Medium] Which service organizes multiple AWS accounts into organizational units for centralized governance?
+A) AWS STS
+B) AWS Organizations
+C) Amazon ECS
+ANSWER: B
+EXPLANATION: Organizations groups accounts and supports policies applied through the hierarchy. STS supplies credentials and ECS manages containers.
+
+Q: [Medium] A lab administrator removes a student from the only group allowing uploads. What should a fresh test show once changes propagate?
+A) The entire bucket disappears
+B) The permission stays until the password changes
+C) Upload denied
+ANSWER: C
+EXPLANATION: The student loses the group's allow. With no other grant, a new upload is implicitly denied.
+
+Q: [Medium] An old IAM access key is confirmed unused. What is the safest routine cleanup sequence when checking for overlooked dependencies?
+A) Keep it active indefinitely
+B) Deactivate, monitor for problems, then delete
+C) Copy it to another user before deletion
+ANSWER: B
+EXPLANATION: Deactivation stops use while allowing recovery if a missed dependency appears. Deletion permanently removes the obsolete key.
+
+Q: [Hard] A legacy integration requires a long-term access key and must stay available during planned rotation. One key slot is free. Which sequence fits?
+A) Create replacement, deploy and test, then deactivate and remove old key
+B) Rotate only the console password
+C) Delete the active key before creating a replacement
+ANSWER: A
+EXPLANATION: Overlapping valid keys permit a tested switch. A password change does not replace programmatic credentials.
+
+Q: [Hard] An administrator in a member account is allowed all EC2 actions by IAM. An applicable SCP denies termination. What happens to a termination request?
+A) Allowed after switching to the CLI
+B) Denied despite administrator permissions
+C) Allowed because administrator access overrides SCPs
+ANSWER: B
+EXPLANATION: An SCP restricts the maximum permissions in member accounts. Changing interfaces leaves the same authorization check in place.
+
+Q: [Hard] An SCP allows S3 reads throughout a member account. A new IAM user has no applicable grants. Can the user read a private object?
+A) Yes, the SCP grants reads directly
+B) Yes, after creating an access key
+C) No, an applicable allow is still required
+ANSWER: C
+EXPLANATION: An SCP sets the outer limit of available permissions. An identity or resource policy must provide an actual grant.
+
+Q: [Hard] The instructor wants to prove a support group has least privilege. Which lab test provides the strongest evidence for its intended read-only scope?
+A) As a member, verify sign-in and check that the resource appears
+B) As root, test both operations and infer the group permissions
+C) As a member, test a permitted read and a prohibited change on a test resource
+ANSWER: C
+EXPLANATION: Positive and negative checks test both required functionality and a meaningful restriction. Root and login tests cannot establish group authorization.
+
+Q: [Very Hard / Tricky] An SCP denies a service at the organization root. Which principal is outside SCP enforcement by virtue of its account location?
+A) A user in the management account
+B) The root user of a member account
+C) An administrator in a member account
+ANSWER: A
+EXPLANATION: SCPs do not restrict identities in the management account. Member account root users and ordinary administrators remain subject to applicable SCPs.
+
+Q: [Very Hard / Tricky] An analyzer trusts the entire organization. A bucket grants a different account inside that organization access. Why might there be no external access finding?
+A) The recipient is inside the configured trust zone
+B) The analyzer checks passwords only
+C) The grant necessarily failed
+ANSWER: A
+EXPLANATION: External access findings depend on the chosen boundary. An internal grant may still require business review even when it produces no external finding.
+
+Q: [Easy] Which EC2 launch choice supplies the initial operating system and installed software?
+A) Instance type
+B) Security group
+C) Amazon Machine Image
+ANSWER: C
+EXPLANATION: An AMI provides a bootable configuration. The instance type determines compute resources and the security group governs traffic.
+
+Q: [Easy] A student downloads a Linux EC2 key pair for SSH. Which part must remain confidential on the client?
+A) Private key
+B) Instance ID
+C) Public key
+ANSWER: A
+EXPLANATION: The private key proves possession during authentication. The matching public key can be installed on the server.
+
+Q: [Easy] Which EC2 feature filters traffic to a cafe web server's network interface?
+A) User data
+B) AMI catalog
+C) Security group
+ANSWER: C
+EXPLANATION: Security groups apply allowed traffic rules to associated interfaces. Boot scripts and images configure software.
+
+Q: [Medium] A cafe wants Apache installed automatically at first launch on a cloud-init Linux image. Where should the installation script go?
+A) Elastic IP description
+B) User data
+C) Key pair name
+ANSWER: B
+EXPLANATION: Cloud-init can run launch instructions from user data. This bootstraps packages before the server handles requests.
+
+Q: [Medium] Which service endpoint can software on an EC2 instance use to discover its own instance ID without hardcoding it?
+A) Instance Metadata Service
+B) ECR registry endpoint
+C) S3 website endpoint
+ANSWER: A
+EXPLANATION: IMDS exposes instance-specific attributes locally. The instance can discover its identity each time a copy of the image boots.
+
+Q: [Medium] A vendor must allowlist one public IPv4 address that can move to a replacement instance in the same Region. Which resource fits?
+A) Primary private address alone
+B) Elastic IP address
+C) Automatically assigned public IPv4 address
+ANSWER: B
+EXPLANATION: An Elastic IP remains allocated to the account until released and can be reassociated. An automatic public address lacks that control.
+
+Q: [Medium] Which lifecycle action shuts down an EBS-backed instance while retaining it for a later start?
+A) Reboot
+B) Terminate
+C) Stop
+ANSWER: C
+EXPLANATION: A stopped instance retains its identity and EBS volumes. Termination ends the instance and reboot restarts the OS immediately.
+
+Q: [Medium] Apache listens on TCP 80. Only the instructor needs SSH from one fixed IP. Which inbound rules fit a public HTTP lab?
+A) 80 from the internet and 22 from the instructor's /32
+B) 22 from everyone and 80 from the instructor only
+C) 443 from everyone and no other rules
+ANSWER: A
+EXPLANATION: HTTP clients need the actual listening port. A /32 restricts IPv4 SSH access to one source address.
+
+Q: [Medium] An EC2 instance shows running, but Apache is still installing. Which test best confirms the cafe application is ready?
+A) Verify the instance passed its infrastructure status checks
+B) Fetch the menu URL and verify its expected content
+C) Verify the security group has an inbound HTTP rule
+ANSWER: B
+EXPLANATION: Running describes the virtual machine. An application request checks that the web server and menu have finished initializing.
+
+Q: [Medium] A developer wants to restart Linux while keeping its automatically assigned public IPv4 address under normal EC2 behavior. Which operation fits?
+A) Terminate and relaunch
+B) Reboot
+C) Stop and start
+ANSWER: B
+EXPLANATION: A reboot keeps the instance on its host and retains its addresses. A stop followed by start normally changes the automatic public IPv4 address.
+
+Q: [Hard] A dynamic cafe site works locally on port 80. Public routing and addressing are correct, but its only inbound rule permits TCP 443. Which change enables the intended HTTP test?
+A) Replace the instance key pair
+B) Add outbound TCP 443 only
+C) Allow inbound TCP 80 from the test client
+ANSWER: C
+EXPLANATION: The incoming request targets port 80. An HTTPS rule covers a different destination port and SSH credentials do not affect HTTP.
+
+Q: [Hard] A security group allows inbound web requests but has no outbound rules. Assuming other network controls permit traffic, what happens to replies and new outbound connections?
+A) Both pass once any inbound rule exists
+B) Both require an explicit outbound rule
+C) Replies pass, new outbound connections are blocked
+ANSWER: C
+EXPLANATION: Security groups track connections and permit return traffic. Independently initiated outbound requests still require an applicable outbound rule.
+
+Q: [Hard] A cafe AMI exists in Virginia. The instructor asks for an independent launch from that image in Oregon. What should the student do?
+A) Copy the AMI to Oregon and launch from the regional copy
+B) Use the Virginia AMI ID directly in Oregon
+C) Move the source Elastic IP to Oregon
+ANSWER: A
+EXPLANATION: AMIs are regional resources. Copying creates a destination image with its own identifier for the Oregon launch.
+
+Q: [Hard] The copied cafe image serves HTML, but the menu receives AccessDenied on an AWS configuration read. The original instance used CafeRole and the new instance has no profile. What should change?
+A) Copy the original SSH private key to Apache
+B) Associate a profile containing the appropriately authorized role
+C) Allocate a second public address
+ANSWER: B
+EXPLANATION: An AMI captures disk contents. The instance profile is a launch or instance setting, so the new server needs its own association for temporary credentials.
+
+Q: [Hard] A cloud-init script installed Apache once. Editing user data on a stopped instance and starting it did not rerun the script. Why?
+A) EC2 erases user data on every stop
+B) Only the root account can run startup scripts
+C) Default user-data scripts normally run only on first boot
+ANSWER: C
+EXPLANATION: Standard cloud-init user scripts run once per instance by default. Repeated execution requires a suitable boot configuration or explicit rerun.
+
+Q: [Hard] An IMDSv2-only instance rejects a metadata request with HTTP 401. Which step is missing from a direct client that supplied no token?
+A) Obtain an IMDSv2 token and include it with the metadata request
+B) Attach an IAM policy allowing EC2 describe requests
+C) Send the instance ID as a password with the metadata request
+ANSWER: A
+EXPLANATION: IMDSv2 uses a session token obtained through a local PUT request. Subsequent metadata reads must present that token.
+
+Q: [Very Hard / Tricky] A cafe replaces a failed instance in the same AZ. The old Elastic IP is still allocated, but the replacement has an automatic public address. What preserves the vendor's allowlist?
+A) Reassociate the retained Elastic IP with the replacement
+B) Give the replacement the same Name tag
+C) Release the Elastic IP and request a random new one
+ANSWER: A
+EXPLANATION: Allocation preserves control of the original address. Association directs it to the replacement, while release risks losing the allowlisted value.
+
+Q: [Very Hard / Tricky] A terminated lab server had an EBS root volume marked DeleteOnTermination=true and a data volume marked false. No snapshots exist. What remains recoverable as an existing volume?
+A) Only the root volume
+B) Only the data volume
+C) Both volumes because EBS persists
+ANSWER: B
+EXPLANATION: Termination evaluates each attachment separately. The root volume is deleted and the data volume remains available for attachment in its AZ.
+
+Q: [Easy] Which instance family best suits a modest web application with balanced CPU, memory and networking needs?
+A) General purpose
+B) Memory optimized
+C) Accelerated computing
+ANSWER: A
+EXPLANATION: General purpose instances balance several resources. Specialized families make sense when a particular bottleneck dominates.
+
+Q: [Easy] A video encoder saturates CPUs while using little memory and no GPU. Which family should be evaluated first?
+A) Memory optimized
+B) Storage optimized
+C) Compute optimized
+ANSWER: C
+EXPLANATION: The bottleneck is CPU throughput. Compute optimized instances emphasize processor performance for CPU-bound work.
+
+Q: [Easy] Which purchase option charges for usage without a term commitment or Spot interruption model?
+A) Spot
+B) On-Demand
+C) Reserved Instances
+ANSWER: B
+EXPLANATION: On-Demand suits uncertain short-lived requirements. Reserved pricing requires commitment and Spot uses interruptible spare capacity.
+
+Q: [Medium] An in-memory analytics process spends most of its time swapping to disk. Which family directly addresses the problem?
+A) Memory optimized
+B) Accelerated computing
+C) Compute optimized
+ANSWER: A
+EXPLANATION: The active dataset exceeds available RAM. A larger memory footprint reduces paging and keeps more data available to the process.
+
+Q: [Medium] A disposable indexing job requires extremely high local disk I/O on a large temporary dataset. Which family is designed for this?
+A) General purpose with minimal storage
+B) Storage optimized
+C) Memory optimized
+ANSWER: B
+EXPLANATION: Storage optimized instances emphasize intensive local reads and writes. Disposable data can be regenerated if local disks are lost.
+
+Q: [Medium] A renderer uses GPU-specific libraries to process thousands of parallel operations. Which family is appropriate?
+A) Memory optimized without accelerators
+B) General purpose
+C) Accelerated computing
+ANSWER: C
+EXPLANATION: Accelerated instances offer specialized hardware such as GPUs. Extra system memory cannot execute GPU-specific kernels.
+
+Q: [Medium] A batch queue can retry interrupted work from checkpoints and has flexible deadlines. Which option targets the lowest spare-capacity price?
+A) Spot Instances
+B) On-Demand only
+C) Dedicated Hosts
+ANSWER: A
+EXPLANATION: Spot offers discounts for interruptible capacity. Checkpoints limit lost progress when capacity is reclaimed.
+
+Q: [Medium] Software licensing requires visibility into the physical server's sockets and cores. Which EC2 option should be evaluated?
+A) Dedicated Hosts
+B) A Regional Reserved Instance
+C) A cluster placement group
+ANSWER: A
+EXPLANATION: A Dedicated Host allocates a physical server for the customer's use and exposes host-level placement information relevant to licensing.
+
+Q: [Medium] A small set of critical servers should occupy distinct underlying racks within an AZ. Which placement strategy fits?
+A) Cluster
+B) Spread
+C) Partition with a single partition
+ANSWER: B
+EXPLANATION: Rack-level spread separates individual instances across distinct racks. A single partition provides no separation between those members.
+
+Q: [Medium] A distributed data platform wants groups of nodes on separate sets of racks and can place replicas by group. Which strategy fits?
+A) No placement preference
+B) Partition
+C) Cluster
+ANSWER: B
+EXPLANATION: Partitions isolate rack sets from one another. A topology-aware application can place replicas in different partitions.
+
+Q: [Hard] A tightly coupled simulation slows down when network hops increase. A proposal spreads each node across racks for isolation. Which alternative prioritizes communication speed?
+A) Partition placement across multiple AZs
+B) Separate Regions for adjacent nodes
+C) Cluster placement in one AZ
+ANSWER: C
+EXPLANATION: Cluster placement packs instances close together to improve inter-node communication. The trade-off is greater exposure to a shared failure.
+
+Q: [Hard] A steady compute budget will shift between EC2 families and Regions and eligible Fargate use. Which discount offers this flexibility?
+A) A single Zonal Reserved Instance
+B) An EC2 Instance Savings Plan tied to one family and Region
+C) Compute Savings Plans
+ANSWER: C
+EXPLANATION: Compute Savings Plans apply to eligible usage across these changes in exchange for an hourly spend commitment. The other choices have narrower matching rules.
+
+Q: [Hard] A business needs both an EC2 term discount and reserved capacity for a matching configuration in a particular AZ. Which purchase satisfies both?
+A) Zonal Reserved Instance
+B) Regional Reserved Instance
+C) Compute Savings Plan alone
+ANSWER: A
+EXPLANATION: A Zonal RI includes a capacity reservation in its specified AZ. Regional RIs and Savings Plans provide billing benefits without that capacity guarantee.
+
+Q: [Hard] A steady service needs four workers continuously and up to twenty extra interruptible workers during sales. Which cost strategy matches the two demands?
+A) Commit to the stable four and use Spot for retryable bursts
+B) Use Spot exclusively for the four indispensable workers
+C) Commit to all 24 for the full term
+ANSWER: A
+EXPLANATION: A commitment fits consistently used capacity. Interruptible bursts can use discounted spare capacity without committing to idle workers between sales.
+
+Q: [Hard] An instance averages 5% CPU but memory reaches 95% daily. Which review best avoids a harmful cost cut?
+A) Halve CPU and RAM based only on average CPU
+B) Purchase a long commitment before measuring peaks
+C) Compare memory needs and test a smaller CPU footprint with enough RAM
+ANSWER: C
+EXPLANATION: CPU averages hide memory pressure. Right-sizing should preserve the limiting resource and verify performance under representative peaks.
+
+Q: [Hard] At quoted lab rates, a job needs 100 instance-hours at $0.40 On-Demand. Spot costs $0.16 and retries add 25 hours. What is the saving?
+A) $15
+B) $20
+C) $24
+ANSWER: B
+EXPLANATION: On-Demand costs 100 times $0.40 = $40. Spot costs 125 times $0.16 = $20, leaving $20 in savings after retries.
+
+Q: [Very Hard / Tricky] A plan costs $0.60 each hour for 24 hours. Matching usage consumes that commitment fully for only 12 hours and would otherwise cost $1 per active hour. Which is cheaper for this day?
+A) The plan by $2.40
+B) On-Demand by $2.40
+C) The plan by $4.80
+ANSWER: B
+EXPLANATION: The commitment costs $14.40 even during idle hours. On-Demand costs $12, so the lower active-hour rate loses at this utilization.
+
+Q: [Very Hard / Tricky] A business splits a replicated application into three placement partitions but places every copy of one record in partition 1. What risk remains?
+A) Partition placement guarantees separate Regions
+B) AWS automatically distributes each record over all partitions
+C) Failure of partition 1 can remove every copy of that record
+ANSWER: C
+EXPLANATION: Placement controls instance topology. The application must distribute copies across partitions to benefit from that separation.
+
+Q: [Easy] Which AWS service stores private container images for later deployment?
+A) Amazon EKS
+B) Amazon ECR
+C) Amazon ECS
+ANSWER: B
+EXPLANATION: Elastic Container Registry stores images and their versions. ECS and EKS orchestrate workloads that consume images.
+
+Q: [Easy] Which term describes a running instance of a container image?
+A) Container
+B) Registry
+C) Image tag
+ANSWER: A
+EXPLANATION: The image packages software and dependencies. Starting it creates a container with running processes.
+
+Q: [Easy] Which AWS service offers a managed Kubernetes control plane?
+A) Elastic Beanstalk
+B) Amazon ECR
+C) Amazon EKS
+ANSWER: C
+EXPLANATION: EKS provides managed Kubernetes APIs and control-plane components. A registry stores images and Beanstalk manages application environments.
+
+Q: [Medium] An ECS application needs a blueprint specifying its image, CPU, memory and port mappings. What should be registered?
+A) Cluster name
+B) ECR repository policy
+C) Task definition
+ANSWER: C
+EXPLANATION: A task definition describes the containers and runtime requirements. ECS launches tasks from a chosen revision.
+
+Q: [Medium] A cafe needs three ECS web tasks kept running after individual failures. Which component maintains the desired count?
+A) ECR image tag
+B) Standalone task definition
+C) ECS service
+ANSWER: C
+EXPLANATION: A service schedules and replaces tasks to maintain the requested count. A definition describes what to run without supervising it.
+
+Q: [Medium] Which ECS construct logically groups tasks and services for scheduling?
+A) Container entry point
+B) Cluster
+C) Image layer
+ANSWER: B
+EXPLANATION: A cluster provides a logical home for workloads. It can support different compute choices, including serverless capacity.
+
+Q: [Medium] An instructor needs one container to calculate a report and exit once. Which ECS approach avoids restarting a successful run?
+A) Set a service desired count of one indefinitely
+B) Push the image to ECR only
+C) Run a standalone task
+ANSWER: C
+EXPLANATION: A standalone task can finish and remain stopped. A continuing service tries to restore its desired number of running tasks.
+
+Q: [Medium] An organization requires Kubernetes manifests and its existing Kubernetes tools. Which orchestration choice preserves those interfaces?
+A) Native ECS task definitions
+B) Amazon EKS
+C) Amazon ECR alone
+ANSWER: B
+EXPLANATION: EKS exposes the Kubernetes API. Native ECS uses a different workload specification and ECR supplies storage.
+
+Q: [Medium] A team wants to upload application code to a supported platform that provisions an environment and manages deployment. Which service fits?
+A) AWS Elastic Beanstalk
+B) An EC2 key pair
+C) Amazon ECR
+ANSWER: A
+EXPLANATION: Beanstalk provisions and coordinates resources for an application on a supported platform. A registry alone cannot deploy or operate it.
+
+Q: [Medium] An ECS workload requires a custom host kernel module. Which compute choice gives the team the necessary host control?
+A) ECR with an immutable tag
+B) ECS on self-managed EC2 instances
+C) ECS on Fargate
+ANSWER: B
+EXPLANATION: EC2 lets the team configure the host operating system. Fargate abstracts the underlying host and does not expose kernel administration.
+
+Q: [Hard] A team wants native ECS scheduling, no worker fleet administration and an AWS registry. Which combination meets all requirements?
+A) ECS service on self-maintained EC2 with ECR
+B) ECS service on Fargate with ECR
+C) EKS on managed EC2 nodes with ECR
+ANSWER: B
+EXPLANATION: ECS handles scheduling, Fargate supplies managed compute and ECR stores images. The other options retain EC2 workers or change the orchestrator.
+
+Q: [Hard] A Kubernetes application runs on an EKS managed node group. Which statement distinguishes its control plane from its workers?
+A) AWS operates the control plane and the node group supplies EC2 workers
+B) The node group replaces the Kubernetes API
+C) The control plane stores all images instead of ECR
+ANSWER: A
+EXPLANATION: The managed control plane coordinates the cluster. Managed node groups automate aspects of EC2 worker lifecycle while the workloads run on those nodes.
+
+Q: [Hard] A cafe pushes image v2 to ECR. Its ECS service still references a task definition pinned to v1's digest. Which action deploys v2?
+A) Register a revision referencing v2 and update the service
+B) Increase desired count using the existing revision
+C) Rename the ECS cluster
+ANSWER: A
+EXPLANATION: A digest identifies fixed image content. Scaling the existing definition launches more v1 tasks, so the deployment must reference a changed definition.
+
+Q: [Hard] A logging sidecar must start alongside every application container and share the same ECS task lifecycle. How should the team package them?
+A) Place two images in the same registry repository only
+B) Define both containers in one task definition
+C) Create two unrelated services with equal desired counts
+ANSWER: B
+EXPLANATION: A task can group related containers into one scheduling unit. Equal counts in separate services do not guarantee one sidecar beside each application.
+
+Q: [Hard] A team wants Kubernetes scheduling for compatible stateless pods without operating EC2 nodes. Which pairing meets both requirements?
+A) EKS with Fargate profiles
+B) ECR with an EKS node group only and no cluster
+C) ECS on EC2
+ANSWER: A
+EXPLANATION: EKS supplies Kubernetes orchestration. Fargate profiles select eligible pods for managed compute, removing the need for a customer-operated node fleet for those pods.
+
+Q: [Very Hard / Tricky] A Fargate-backed ECS service keeps four tasks running. Traffic triples and all four remain healthy. No scaling policy is configured. What should the team expect?
+A) Fargate automatically triples the desired count
+B) ECR starts extra tasks when image pulls increase
+C) The service targets four until its desired count changes
+ANSWER: C
+EXPLANATION: Fargate provisions compute for requested tasks. Adjusting the number of application replicas requires a scaling mechanism or an explicit service update.
+
+Q: [Easy] A cafe stores each menu photo under a key and retrieves it through an API. Which storage model is this?
+A) Local swap space
+B) Block storage
+C) Object storage
+ANSWER: C
+EXPLANATION: S3 stores data as objects with keys and metadata. Applications request objects without managing disk sectors.
+
+Q: [Easy] A database engine expects an attached virtual disk that it can partition and format. Which AWS service supplies it?
+A) Amazon EFS
+B) Amazon EBS
+C) Amazon S3
+ANSWER: B
+EXPLANATION: EBS exposes block devices to EC2. EFS exposes a file system and S3 exposes objects.
+
+Q: [Easy] Which pair identifies the current S3 object in a general purpose bucket when no version ID is supplied?
+A) IAM group and file size
+B) Bucket name and object key
+C) Region and file extension
+ANSWER: B
+EXPLANATION: The bucket contains objects indexed by key. A version ID can additionally select a particular retained version.
+
+Q: [Easy] Which S3 feature keeps earlier revisions when a student overwrites index.html?
+A) Static website hosting
+B) Versioning
+C) Transfer Acceleration
+ANSWER: B
+EXPLANATION: With versioning enabled, uploading the same key creates a new version. Older revisions remain available until permanently removed.
+
+Q: [Medium] Which S3 encryption mode uses keys managed directly by Amazon S3 for default server-side encryption?
+A) SSE-S3
+B) Client-side encryption
+C) SSE-C
+ANSWER: A
+EXPLANATION: SSE-S3 automatically handles encryption and keys within S3. SSE-C requires customer-provided key material and client-side encryption occurs before upload.
+
+Q: [Medium] An auditor requires a specific customer managed AWS KMS key for new objects. Which S3 option supports it?
+A) SSE-KMS with that key
+B) SSE-C with a local key
+C) SSE-S3
+ANSWER: A
+EXPLANATION: SSE-KMS integrates with KMS key policies and usage controls. The upload must select or inherit the required key and have the needed permissions.
+
+Q: [Medium] A legacy bucket explicitly permits SSE-C. What must the application provide when retrieving an SSE-C object?
+A) The KMS key ID without any customer-provided key material
+B) Only the checksum of the original customer key
+C) The same customer-provided encryption key used for the object
+ANSWER: C
+EXPLANATION: S3 performs the cryptographic operation using the supplied key. It does not retain the customer key for future retrieval.
+
+Q: [Medium] A customer without an AWS account needs a private receipt for ten minutes. Which choice keeps the bucket private?
+A) An anonymous bucket-wide read grant
+B) A presigned GET URL for that key
+C) A public website endpoint for every receipt
+ANSWER: B
+EXPLANATION: A presigned URL delegates a particular operation for a limited period using the signer's authority. General public access would expose more than the receipt.
+
+Q: [Medium] Which document can grant a named principal access directly at the S3 bucket resource level?
+A) IAM password policy
+B) EC2 role trust policy
+C) Bucket policy
+ANSWER: C
+EXPLANATION: A bucket policy is a resource-based policy. It can name principals, operations and matching bucket or object resources.
+
+Q: [Medium] A lab requires automatic copies of new objects in another bucket within the same Region. Which configuration fits?
+A) Same-Region Replication
+B) Cross-Region Replication
+C) Transfer Acceleration
+ANSWER: A
+EXPLANATION: SRR copies qualifying objects between buckets in one Region. CRR uses a different destination Region, while acceleration changes the transfer path.
+
+Q: [Medium] An Oregon bucket should receive ongoing replicas of new Virginia menu images. Which prerequisite applies to the two general purpose buckets?
+A) Enable versioning on both
+B) Enable website hosting on both
+C) Disable versioning at the destination
+ANSWER: A
+EXPLANATION: S3 replication tracks object versions in source and destination. A replication role and matching rule are also needed for copies to flow.
+
+Q: [Medium] A processing system should receive a signal whenever a new photo arrives under uploads/. Which feature supports this directly?
+A) A lifecycle rule filtered to the uploads/ prefix
+B) An inventory report listing all uploaded versions
+C) S3 ObjectCreated event notification with a prefix filter
+ANSWER: C
+EXPLANATION: Creation events can be filtered by key prefix and delivered to a supported destination. Lifecycle policies govern stored objects over time.
+
+Q: [Medium] Remote suppliers upload large videos over long internet paths to one central bucket. Which feature can improve transfer speed without creating another permanent bucket?
+A) S3 Transfer Acceleration
+B) S3 Object Lock
+C) Same-Region Replication
+ANSWER: A
+EXPLANATION: Acceleration routes transfers through AWS edge locations toward the bucket. Benchmark the accelerated endpoint because the benefit depends on the network path.
+
+Q: [Hard] A versioned key has v1 and v2. A user deletes it without specifying a version ID. An ordinary GET now fails. What restores v2 as current without copying data?
+A) Suspend bucket versioning and retry the GET
+B) Delete the current delete marker by its version ID
+C) Permanently remove the data version named v2
+ANSWER: B
+EXPLANATION: A simple delete adds a marker that hides older versions. Removing that marker exposes the latest surviving data version, here v2.
+
+Q: [Hard] A live replication rule was enabled today. Yesterday's objects remain absent from the destination while new uploads replicate. Which action addresses the old objects?
+A) Wait for every old version to be included automatically
+B) Run S3 Batch Replication for existing objects
+C) Increase Transfer Acceleration usage
+ANSWER: B
+EXPLANATION: Live replication normally handles eligible writes after rule creation. Batch Replication can backfill existing objects.
+
+Q: [Hard] A lab bucket hosts a public static website. Its index setting is index.html, but only Index.html exists and direct requests for Index.html work. Why does the root URL fail?
+A) The bucket requires an EC2 key pair
+B) S3 cannot serve an HTML file
+C) The index document name is case-sensitive
+ANSWER: C
+EXPLANATION: S3 keys preserve case. The configured index must match the uploaded key exactly for a directory-style request.
+
+Q: [Hard] A student has s3:GetObject permission for an SSE-KMS file, but its customer managed key denies decryption. What else is required?
+A) Effective kms:Decrypt authorization on the key
+B) s3:ListBucket alone
+C) Permission to change the website index
+ANSWER: A
+EXPLANATION: Reading encrypted content requires authorization to decrypt its data key. Object-read permission alone cannot override a KMS denial.
+
+Q: [Hard] A records team needs fixed retention that even the account root user cannot shorten for a protected version. Which setting fits?
+A) Object Lock governance mode with bypass rights
+B) Versioning alone
+C) Object Lock compliance mode
+ANSWER: C
+EXPLANATION: Compliance mode protects that version through the retention period. Governance mode permits appropriately authorized bypass and ordinary versioning allows permanent deletion.
+
+Q: [Hard] One upload occasionally produces two notifications for the same object version. Which processing design prevents duplicate billing?
+A) Assume delivery is exactly once
+B) Disable versioning and bill for every message
+C) Record the processed version and event identity before charging again
+ANSWER: C
+EXPLANATION: S3 notifications can be delivered more than once. An idempotent handler recognizes repeated delivery and avoids repeating the business operation.
+
+Q: [Very Hard / Tricky] A role signs a GET URL for 60 minutes with temporary credentials expiring in 15 minutes. No policy changes occur. How long can a new request use the link?
+A) At most 15 minutes
+B) 75 minutes
+C) Exactly 60 minutes
+ANSWER: A
+EXPLANATION: The signing credentials must remain valid when a request starts. Their earlier expiry limits the URL even though the requested lifetime is longer.
+
+Q: [Very Hard / Tricky] A versioned object version v1 is under compliance retention. An authorized writer uploads fresh content to the same key. What happens under normal Object Lock rules?
+A) Retention automatically prohibits all future versions
+B) The upload must overwrite the locked bytes
+C) A new version can become current while v1 stays protected
+ANSWER: C
+EXPLANATION: Object Lock protects individual versions. A new PUT can create a different version without changing or deleting the retained one.
+
+Q: [Very Hard / Tricky] A replication rule enables delete-marker replication. Lifecycle expiration creates a source delete marker. What should the architect expect at the destination?
+A) Every destination version is permanently removed
+B) That lifecycle-created marker is not replicated
+C) Every marker is replicated regardless of origin
+ANSWER: B
+EXPLANATION: Delete-marker replication can cover eligible user deletes. Markers created by lifecycle expiration are excluded, so destination retention needs separate planning.
+
+Q: [Easy] Which S3 class is the usual starting point for frequently requested menu assets requiring multi-AZ storage and immediate reads?
+A) S3 Standard
+B) S3 One Zone-IA
+C) S3 Glacier Deep Archive
+ANSWER: A
+EXPLANATION: Standard supports frequent low-latency access across multiple AZs. Deep Archive needs restoration and One Zone-IA uses a single AZ.
+
+Q: [Easy] Which class automatically moves eligible objects among access tiers as their usage changes?
+A) S3 Glacier Instant Retrieval
+B) S3 Standard-IA
+C) S3 Intelligent-Tiering
+ANSWER: C
+EXPLANATION: Intelligent-Tiering monitors access patterns and moves eligible objects between tiers. It suits unpredictable demand without a fixed age schedule.
+
+Q: [Easy] Which service provides managed SFTP access for partners who must keep their existing file-transfer clients and deliver files into S3?
+A) AWS Transfer Family
+B) S3 Lifecycle
+C) AWS DataSync
+ANSWER: A
+EXPLANATION: Transfer Family exposes managed protocol endpoints for familiar clients. DataSync runs data movement tasks and Lifecycle manages stored objects.
+
+Q: [Medium] Reports are accessed rarely but require millisecond retrieval and resilience to loss of an AZ. Which IA class fits?
+A) S3 One Zone-IA
+B) S3 Glacier Flexible Retrieval
+C) S3 Standard-IA
+ANSWER: C
+EXPLANATION: Standard-IA provides immediate access with multi-AZ storage. One Zone-IA sacrifices that redundancy and Flexible Retrieval requires a restore.
+
+Q: [Medium] A cafe can regenerate thumbnails from originals. Reads are rare, instant access matters and loss of one AZ is acceptable. Which IA choice trades redundancy for savings?
+A) S3 One Zone-IA
+B) S3 Standard-IA
+C) S3 Glacier Deep Archive
+ANSWER: A
+EXPLANATION: One Zone-IA stores data in a single AZ. Reproducible thumbnails can tolerate that trade-off, while Deep Archive cannot serve an immediate request.
+
+Q: [Medium] Archived scans are normally read once a quarter but must open within milliseconds without a restore job. Which Glacier class fits?
+A) Glacier Flexible Retrieval
+B) Glacier Deep Archive
+C) Glacier Instant Retrieval
+ANSWER: C
+EXPLANATION: Instant Retrieval supports direct low-latency reads. Both other archive classes require a restore before ordinary access.
+
+Q: [Medium] A company keeps records for years and can wait up to two days for a planned retrieval. Which Glacier class targets the lowest long-term storage price?
+A) Glacier Instant Retrieval
+B) Glacier Deep Archive
+C) S3 Standard
+ANSWER: B
+EXPLANATION: Deep Archive favors very low storage cost when long restore times are acceptable. Retrieval speed and fees still matter for the total bill.
+
+Q: [Medium] A local NFS server must copy changed files to S3 nightly over an available network. Which service offers scheduled transfer tasks and verification?
+A) AWS DataSync
+B) S3 Object Lock
+C) AWS Transfer Family SFTP endpoint alone
+ANSWER: A
+EXPLANATION: DataSync handles recurring network transfers from supported file systems and can verify copied data. A protocol endpoint alone does not schedule source scans.
+
+Q: [Medium] In the syllabus's Snow Family model, what distinguishes an offline transfer appliance from online synchronization?
+A) Every byte must traverse the site's WAN
+B) Objects move solely through lifecycle rules
+C) Data travels on a physically shipped device
+ANSWER: C
+EXPLANATION: The offline model loads data locally and transports the device. It illustrates how a bandwidth-limited site can avoid a lengthy network transfer.
+
+Q: [Medium] Logs should remain available but move to a cheaper class after 90 days. Which lifecycle action should the owner choose?
+A) Expiration
+B) Transition
+C) Abort incomplete multipart uploads
+ANSWER: B
+EXPLANATION: A transition changes the storage class of eligible objects. Expiration removes or hides data depending on versioning.
+
+Q: [Medium] The static cafe lab must show a custom page when a visitor requests an absent key. Which setting serves this purpose?
+A) Configure an uploaded HTML error document in website hosting
+B) Enable replication to the same bucket
+C) Set an expiration rule on missing keys
+ANSWER: A
+EXPLANATION: The website endpoint can return a configured error document. The file must exist and be readable under the site's access configuration.
+
+Q: [Hard] A 10 MB Standard object should move directly to Standard-IA at day 10 using Lifecycle. Which change meets the minimum age rule?
+A) Move at day 1 with a prefix filter
+B) Transition at day 30 or later
+C) Enable versioning to remove the age rule
+ANSWER: B
+EXPLANATION: Lifecycle requires at least 30 days before transitioning Standard objects to Standard-IA. Prefix selection and versioning do not shorten that interval.
+
+Q: [Hard] A team archives data to Glacier Flexible Retrieval. It needs a small object back in minutes when capacity permits. Which retrieval tier should it request?
+A) Standard
+B) Bulk
+C) Expedited
+ANSWER: C
+EXPLANATION: Expedited is the minutes-scale retrieval option for eligible Flexible Retrieval objects. Standard and Bulk generally operate on an hours scale.
+
+Q: [Hard] A Deep Archive object is needed as soon as possible. Which supported restore tier is typically faster for this class?
+A) Expedited
+B) Standard
+C) Bulk
+ANSWER: B
+EXPLANATION: Deep Archive offers Standard and Bulk restores. Standard typically takes about 12 hours versus up to about 48 hours for Bulk, and Expedited is unavailable.
+
+Q: [Hard] An unversioned bucket stores temporary files under temp/ and permanent files under orders/. Which rule deletes only the temporary files after 45 days?
+A) Expire objects with prefix temp/ after 45 days
+B) Expire the entire bucket after 45 days
+C) Transition temp/ to Standard-IA after 45 days
+ANSWER: A
+EXPLANATION: A prefix filter confines expiration to the intended keys. A transition would preserve the temporary data and continue storage charges.
+
+Q: [Hard] A student uploads a static menu page and embeds server-side PHP that calculates the order total. What change makes the design workable?
+A) Enable website hosting and set the PHP content type on the object
+B) Rename the PHP file to index.html and configure it as the index
+C) Keep static assets in S3 and execute the PHP on a web server such as EC2
+ANSWER: C
+EXPLANATION: S3 website hosting serves stored content. Server-side code needs a runtime such as the cafe's Apache and PHP environment.
+
+Q: [Hard] A regional outage plan requires an independent copy of static cafe assets and automatic ageing of old destination copies. Which design covers both?
+A) Cross-Region Replication plus destination lifecycle rules
+B) Source lifecycle rules alone
+C) Same-Region Replication plus Transfer Acceleration
+ANSWER: A
+EXPLANATION: CRR supplies the geographic copy. Destination lifecycle configuration controls ageing there because bucket lifecycle settings are separate from object replication.
+
+Q: [Very Hard / Tricky] A versioned bucket expires current objects after 60 days, yet old data versions keep accumulating. Which rule targets those stored historical bytes?
+A) Another current-version expiration rule
+B) NoncurrentVersionExpiration
+C) Transition current versions to Standard-IA
+ANSWER: B
+EXPLANATION: Current expiration normally inserts a delete marker in a versioning-enabled bucket. A noncurrent expiration rule permanently removes eligible historical versions.
+
+Q: [Very Hard / Tricky] A file in Glacier Flexible Retrieval is restored for seven days. The team needs a permanent immediately readable Standard copy. What must it do before the restored copy expires?
+A) Wait for the restore period to end
+B) Copy the restored object into S3 Standard
+C) Change the website index document
+ANSWER: B
+EXPLANATION: A restore makes a temporary readable copy while the archive remains. Copying the accessible data into Standard creates a persistent online object.
+
+Q: [Easy] Which EBS type provides general-purpose SSD storage with adjustable IOPS and throughput for a typical boot disk?
+A) gp3
+B) st1
+C) sc1
+ANSWER: A
+EXPLANATION: gp3 supports boot volumes and performance tuning. The HDD-based st1 and sc1 types are unsuitable as boot devices.
+
+Q: [Easy] Which service provides a shared NFS file system for several Linux EC2 instances?
+A) EC2 instance store
+B) Amazon EFS
+C) A standard single-attached gp3 volume
+ANSWER: B
+EXPLANATION: EFS exposes a shared file namespace to multiple clients. Instance store is host-local and gp3 is an attached block device.
+
+Q: [Easy] What is an EBS snapshot primarily used for?
+A) Sharing live files through NFS
+B) Creating a point-in-time backup of a volume
+C) Allocating a persistent public IP
+ANSWER: B
+EXPLANATION: A snapshot preserves volume data at a point in time. It can be used to create replacement volumes later.
+
+Q: [Medium] A transactional database needs sustained high random IOPS and predictable low latency beyond the selected gp3 configuration. Which EBS type fits?
+A) io2 Provisioned IOPS SSD
+B) st1 Throughput Optimized HDD
+C) sc1 Cold HDD
+ANSWER: A
+EXPLANATION: io2 targets demanding transactional I/O. HDD options favor large sequential operations and perform poorly for frequent small random requests.
+
+Q: [Medium] A frequently used log analytics job streams large sequential files from an EBS data disk. Which HDD type targets high throughput?
+A) gp3 as an HDD
+B) sc1
+C) st1
+ANSWER: C
+EXPLANATION: Throughput Optimized HDD is designed for frequent sequential workloads. Cold HDD targets less active data and gp3 uses SSDs.
+
+Q: [Medium] A team wants the lower-cost EBS HDD class for infrequently scanned, large sequential datasets. Which choice fits?
+A) st1
+B) sc1
+C) io2
+ANSWER: B
+EXPLANATION: Cold HDD trades performance for lower storage cost on infrequently accessed data. st1 prioritizes active streaming workloads.
+
+Q: [Medium] A cache can be rebuilt after host loss and needs temporary local disk performance. Which storage is appropriate?
+A) S3 Glacier Deep Archive
+B) EC2 instance store
+C) An EBS snapshot alone
+ANSWER: B
+EXPLANATION: Instance store uses local storage tied to the host. It suits disposable scratch data because it can be lost on stop or host failure.
+
+Q: [Medium] In the EFS lab, which resource provides a network interface through which EC2 clients access the file system in an AZ?
+A) EBS snapshot
+B) EC2 key pair
+C) Mount target
+ANSWER: C
+EXPLANATION: A mount target provides an IP endpoint for NFS access. Regional EFS can have mount targets in multiple AZs.
+
+Q: [Medium] A lab instance can resolve its EFS name but NFS traffic times out. Which inbound rule should the mount target security group allow from the client group?
+A) TCP 443
+B) TCP 2049
+C) TCP 22
+ANSWER: B
+EXPLANATION: NFS uses TCP port 2049. Allowing that port from the client security group permits mounts when routing and client egress also work.
+
+Q: [Medium] An EFS workload needs low latency per file operation. Which performance mode is the recommended starting point?
+A) Max I/O
+B) General Purpose
+C) Provisioned throughput
+ANSWER: B
+EXPLANATION: General Purpose provides low per-operation latency. Max I/O is a previous-generation performance mode and Provisioned is a throughput setting.
+
+Q: [Hard] A lab creates a 10 GiB test file with fio but the EFS metrics show no writes. Which check most directly confirms the target path was actually on EFS?
+A) Check whether the mount target exists in the console
+B) Use findmnt -T on the test path and confirm an NFS mount
+C) Compare the size of the file with the planned fio workload
+ANSWER: B
+EXPLANATION: A directory can exist on the local disk even if mounting failed. Checking the backing file system distinguishes local writes from EFS traffic.
+
+Q: [Hard] An EBS volume in AZ A is needed by a new instance in AZ B. Which approach works while keeping the original volume?
+A) Snapshot the volume and create a volume from it in AZ B
+B) Enable Multi-Attach across the Region
+C) Directly attach the AZ A volume across zones
+ANSWER: A
+EXPLANATION: EBS attachments stay within an AZ. A regional snapshot can create an independent volume in the destination zone.
+
+Q: [Hard] A volume has snapshots S1 and S2. S2 was incremental. What happens to S2 when S1 is deleted successfully?
+A) S2 remains restorable with all blocks needed for its state
+B) S2 automatically becomes an empty volume
+C) S2 loses every unchanged block
+ANSWER: A
+EXPLANATION: EBS retains blocks still referenced by surviving snapshots. Incremental storage reduces duplication while preserving independent restore points.
+
+Q: [Hard] A team must migrate an existing unencrypted EBS volume to encrypted storage. Which method works?
+A) Enable encryption by default and reboot the existing instance
+B) Enable encryption in place on the existing volume
+C) Snapshot it, create an encrypted replacement volume and switch attachments safely
+ANSWER: C
+EXPLANATION: Existing unencrypted volumes cannot be converted in place. A new encrypted volume can be created from the snapshot and substituted after a consistent cutover.
+
+Q: [Hard] Two supported Nitro instances need simultaneous block access to one io2 volume using cluster-aware software. Which arrangement is valid?
+A) Mount a snapshot as a writable shared disk
+B) Attach one gp3 volume to both in different AZs
+C) Enable Multi-Attach with both instances in the volume's AZ
+ANSWER: C
+EXPLANATION: Multi-Attach supports eligible Provisioned IOPS volumes on compatible instances in the same AZ. The application must coordinate concurrent writes.
+
+Q: [Hard] An EFS application has sharp, unpredictable throughput peaks and the team wants automatic adjustment independent of stored size. Which mode fits?
+A) Elastic throughput
+B) Fixed Provisioned throughput
+C) Bursting throughput based on storage and credits
+ANSWER: A
+EXPLANATION: Elastic throughput adjusts to workload activity. Bursting depends on stored data and credits, while Provisioned requires selecting a throughput level.
+
+Q: [Hard] A Regional EFS workload needs frequently accessed files, occasionally used files and very cold long-lived files in the same namespace. Which approach fits?
+A) Move files into separate EBS snapshots and keep the same live paths automatically
+B) Switch to One Zone to activate all three tiers
+C) Use EFS Standard, Infrequent Access (IA) and Archive with eligible lifecycle settings
+ANSWER: C
+EXPLANATION: An eligible Regional file system can tier files while retaining their paths. EFS Archive requires a compatible configuration including Elastic throughput.
+
+Q: [Very Hard / Tricky] Two servers mount an ordinary single-host file system on one Multi-Attach io2 device and both update its metadata. What is the principal risk?
+A) Each server silently receives a private volume copy
+B) EBS automatically serializes all file system transactions
+C) File system corruption without coordinated writes
+ANSWER: C
+EXPLANATION: Multi-Attach shares blocks. Independent file system caches and metadata updates can conflict, so use cluster-aware coordination or a managed shared file system.
+
+Q: [Very Hard / Tricky] A Regional EFS client in AZ B needs a local endpoint. Two subnets exist in B, and a mount target already exists in the first. What should the architect do for clients in the second subnet of the same VPC?
+A) Use the existing target with suitable network access
+B) Create a second target for the same file system in AZ B
+C) Convert the Regional file system to One Zone
+ANSWER: A
+EXPLANATION: A Regional EFS file system supports one mount target per AZ. Clients in other subnets of that AZ can reach it when security and routing permit.
