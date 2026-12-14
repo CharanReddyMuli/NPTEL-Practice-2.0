@@ -1,0 +1,97 @@
+Q: [Easy] Which IAM identity represents an individual with its own optional console password?
+A) IAM user
+B) Managed policy
+C) IAM user group
+ANSWER: A
+EXPLANATION: An IAM user can have sign-in credentials. A group collects users and a policy describes permissions.
+
+Q: [Easy] Which IAM feature lets a lab instructor assign the same permissions to several IAM users at once?
+A) Policy condition
+B) User group
+C) Access key
+ANSWER: B
+EXPLANATION: Attach a policy to a group and add the students as members. Each student continues to sign in individually.
+
+Q: [Easy] Which JSON policy element specifies whether a statement allows or denies a request?
+A) Action
+B) Resource
+C) Effect
+ANSWER: C
+EXPLANATION: Effect takes Allow or Deny. Action identifies the requested operation and Resource identifies its target.
+
+Q: [Medium] An administrator wants a minimum length for IAM user console passwords. Which control should be configured?
+A) EC2 key pair
+B) Account IAM password policy
+C) S3 bucket policy
+ANSWER: B
+EXPLANATION: The account password policy governs IAM user password complexity. Access keys and SSH keys use separate mechanisms.
+
+Q: [Medium] In an IAM statement permitting s3:GetObject on one image, where does s3:GetObject belong?
+A) Resource
+B) Action
+C) Condition
+ANSWER: B
+EXPLANATION: Action names the service operation. The object's ARN belongs in Resource and optional tests belong in Condition.
+
+Q: [Medium] A policy must apply only when a request meets a specified context test. Which element carries the test?
+A) Sid
+B) Version
+C) Condition
+ANSWER: C
+EXPLANATION: Condition compares request context with policy values. Sid labels a statement and Version selects the policy language version.
+
+Q: [Medium] A university wants one editable policy reused by five groups. Which type gives the university centralized control over its contents?
+A) Customer managed policy
+B) Five inline policies
+C) AWS managed policy edited by the university
+ANSWER: A
+EXPLANATION: A customer managed policy can be attached repeatedly and updated centrally. AWS controls the contents of AWS managed policies.
+
+Q: [Medium] A permission must be embedded in one IAM user and disappear when that user is deleted. Which policy fits?
+A) Inline policy
+B) AWS managed policy
+C) Standalone customer managed policy
+ANSWER: A
+EXPLANATION: An inline policy has a one-to-one relationship with its identity. Standalone policies have an independent lifecycle.
+
+Q: [Medium] A new IAM user signs in successfully but cannot list EC2 instances. No permissions have been assigned. What explains the result?
+A) Console access automatically includes EC2 read access
+B) Authentication succeeded but authorization is missing
+C) The password must be invalid
+ANSWER: B
+EXPLANATION: A valid password establishes identity. The operation still needs an applicable permission because requests start with implicit denial.
+
+Q: [Hard] A policy allows s3:GetObject for arn:aws:s3:::menus/public/*. Which object matches that resource pattern?
+A) menus-archive bucket, key public/june.pdf
+B) menus bucket, key private/public/june.pdf
+C) menus bucket, key public/june.pdf
+ANSWER: C
+EXPLANATION: The bucket name and beginning of the key must match exactly. The wildcard covers only the suffix after public/.
+
+Q: [Hard] A student can retrieve a known object but cannot list the bucket. Which additional action and resource address the missing permission?
+A) s3:ListBucket on the object ARN
+B) s3:GetObject on the bucket ARN
+C) s3:ListBucket on the bucket ARN
+ANSWER: C
+EXPLANATION: Listing operates on the bucket itself. Reading a known key is an object operation with a different action and ARN.
+
+Q: [Hard] A user belongs to Readers and Uploaders. One allows reading a key and the other allows writing it. No other controls apply. What can the user do?
+A) Read and write
+B) Only read
+C) Neither until both groups allow both operations
+ANSWER: A
+EXPLANATION: Applicable identity permissions combine across memberships. Each action needs an allow, which can come from a different group.
+
+Q: [Hard] A teaching assistant wants all members of two groups to receive one new permission without nesting groups or duplicating policy text. What works?
+A) Attach one managed policy to both groups
+B) Assign a password to a parent group
+C) Add one group as a member of the other
+ANSWER: A
+EXPLANATION: IAM groups contain users and cannot be nested. A reusable managed policy gives both sets of users the same additional permission.
+
+Q: [Very Hard / Tricky] The only allow for a user requires aws:MultiFactorAuthPresent to be true. The request context contains false. No explicit deny exists. What is the result?
+A) Access because the user has registered MFA
+B) Explicit denial from the failed condition
+C) Implicit denial
+ANSWER: C
+EXPLANATION: A false condition makes this allow inapplicable. Registering a device does not establish that a particular session passed MFA, and no deny statement matched.

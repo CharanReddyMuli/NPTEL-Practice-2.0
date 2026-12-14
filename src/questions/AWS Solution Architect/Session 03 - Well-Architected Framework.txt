@@ -1,0 +1,83 @@
+Q: [Easy] Which AWS resource offers structured questions for reviewing a workload against the six architectural pillars?
+A) AWS CLI command history
+B) EC2 launch wizard
+C) AWS Well-Architected Tool
+ANSWER: C
+EXPLANATION: The tool records review answers, identifies risks and suggests improvements. A launch wizard configures individual resources.
+
+Q: [Easy] A team documents repeatable deployments and learns from failed changes. Which pillar most directly addresses these practices?
+A) Operational excellence
+B) Sustainability
+C) Performance efficiency
+ANSWER: A
+EXPLANATION: Operational excellence covers running and improving workloads. Repeatable changes and learning from incidents improve day-to-day operations.
+
+Q: [Easy] Which pillar focuses on protecting information and controlling who can access it?
+A) Cost optimization
+B) Security
+C) Reliability
+ANSWER: B
+EXPLANATION: Security includes identity, access and data protection. A highly available application may still expose information if permissions are excessive.
+
+Q: [Medium] A cafeteria separates browser presentation, order processing and persistent data. Which architecture pattern is this?
+A) Three-tier architecture
+B) Geographic replication
+C) Single-tier deployment
+ANSWER: A
+EXPLANATION: Each tier has a separate responsibility and can evolve independently. The tier count describes responsibilities rather than geographic placement.
+
+Q: [Medium] A service must recover from component failure within minutes. Which pillar should guide recovery testing?
+A) Sustainability
+B) Cost optimization
+C) Reliability
+ANSWER: C
+EXPLANATION: Reliability addresses correct operation and recovery from disruption. Recovery drills establish whether the design meets its recovery target.
+
+Q: [Medium] A team compares processor families to reduce response time at a fixed request rate. Which pillar drives this experiment?
+A) Operational excellence
+B) Security
+C) Performance efficiency
+ANSWER: C
+EXPLANATION: Performance efficiency concerns choosing and using resources that meet workload demands. Latency under a controlled load is the relevant measurement.
+
+Q: [Medium] An architect tracks energy and resource consumption per completed order even when the monthly bill stays fixed. Which pillar is the primary focus?
+A) Sustainability
+B) Cost optimization
+C) Reliability
+ANSWER: A
+EXPLANATION: Sustainability measures environmental impact per unit of work. The bill can stay constant while resource consumption changes.
+
+Q: [Medium] A team finds idle development servers billed all weekend. Its sole objective is to cut unnecessary spending. Which pillar applies?
+A) Cost optimization
+B) Reliability
+C) Security
+ANSWER: A
+EXPLANATION: Stopping unused capacity aligns spending with business value. The stated success measure is money saved.
+
+Q: [Hard] A cafe replicates its web tier across AZs, but every order requires one application server in AZ A. Which improvement directly removes that dependency?
+A) Add two web servers in AZ B
+B) Add a healthy application target in AZ B and route around failures
+C) Increase the memory of the existing application server
+ANSWER: B
+EXPLANATION: Every request still passes through the single application server. A second reachable target lets the application tier survive loss of AZ A.
+
+Q: [Hard] A team cannot predict festival traffic. Which pair follows general AWS design principles before launch?
+A) Test only a small sample and freeze the design
+B) Buy fixed peak capacity and skip load testing
+C) Test at production scale and adjust capacity from measurements
+ANSWER: C
+EXPLANATION: Realistic tests reveal bottlenecks and guide capacity decisions. Repeatable measurements support changes as demand evolves.
+
+Q: [Hard] Engineers want to recreate a test environment repeatedly and verify recovery when one component fails. Which plan fits both goals?
+A) Record screenshots and wait for an outage
+B) Automate the build and conduct controlled failure drills
+C) Increase instance size and review only invoices
+ANSWER: B
+EXPLANATION: Automation makes environments reproducible. Controlled drills test recovery assumptions before an actual incident exposes them.
+
+Q: [Very Hard / Tricky] A review marks all application tiers redundant. Sessions live only in each web server's memory. A healthy replacement receives a user's next request after failure. What remains at risk?
+A) Availability of every replacement server
+B) Continuity of that user's session
+C) Persistence of all unrelated database records
+ANSWER: B
+EXPLANATION: A replacement can accept traffic yet lack the previous server's session state. Storing session data in a resilient shared tier lets another server continue the interaction.

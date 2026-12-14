@@ -1,0 +1,153 @@
+Q: [Easy] A cafe stores each menu photo under a key and retrieves it through an API. Which storage model is this?
+A) Local swap space
+B) Block storage
+C) Object storage
+ANSWER: C
+EXPLANATION: S3 stores data as objects with keys and metadata. Applications request objects without managing disk sectors.
+
+Q: [Easy] A database engine expects an attached virtual disk that it can partition and format. Which AWS service supplies it?
+A) Amazon EFS
+B) Amazon EBS
+C) Amazon S3
+ANSWER: B
+EXPLANATION: EBS exposes block devices to EC2. EFS exposes a file system and S3 exposes objects.
+
+Q: [Easy] Which pair identifies the current S3 object in a general purpose bucket when no version ID is supplied?
+A) IAM group and file size
+B) Bucket name and object key
+C) Region and file extension
+ANSWER: B
+EXPLANATION: The bucket contains objects indexed by key. A version ID can additionally select a particular retained version.
+
+Q: [Easy] Which S3 feature keeps earlier revisions when a student overwrites index.html?
+A) Static website hosting
+B) Versioning
+C) Transfer Acceleration
+ANSWER: B
+EXPLANATION: With versioning enabled, uploading the same key creates a new version. Older revisions remain available until permanently removed.
+
+Q: [Medium] Which S3 encryption mode uses keys managed directly by Amazon S3 for default server-side encryption?
+A) SSE-S3
+B) Client-side encryption
+C) SSE-C
+ANSWER: A
+EXPLANATION: SSE-S3 automatically handles encryption and keys within S3. SSE-C requires customer-provided key material and client-side encryption occurs before upload.
+
+Q: [Medium] An auditor requires a specific customer managed AWS KMS key for new objects. Which S3 option supports it?
+A) SSE-KMS with that key
+B) SSE-C with a local key
+C) SSE-S3
+ANSWER: A
+EXPLANATION: SSE-KMS integrates with KMS key policies and usage controls. The upload must select or inherit the required key and have the needed permissions.
+
+Q: [Medium] A legacy bucket explicitly permits SSE-C. What must the application provide when retrieving an SSE-C object?
+A) The KMS key ID without any customer-provided key material
+B) Only the checksum of the original customer key
+C) The same customer-provided encryption key used for the object
+ANSWER: C
+EXPLANATION: S3 performs the cryptographic operation using the supplied key. It does not retain the customer key for future retrieval.
+
+Q: [Medium] A customer without an AWS account needs a private receipt for ten minutes. Which choice keeps the bucket private?
+A) An anonymous bucket-wide read grant
+B) A presigned GET URL for that key
+C) A public website endpoint for every receipt
+ANSWER: B
+EXPLANATION: A presigned URL delegates a particular operation for a limited period using the signer's authority. General public access would expose more than the receipt.
+
+Q: [Medium] Which document can grant a named principal access directly at the S3 bucket resource level?
+A) IAM password policy
+B) EC2 role trust policy
+C) Bucket policy
+ANSWER: C
+EXPLANATION: A bucket policy is a resource-based policy. It can name principals, operations and matching bucket or object resources.
+
+Q: [Medium] A lab requires automatic copies of new objects in another bucket within the same Region. Which configuration fits?
+A) Same-Region Replication
+B) Cross-Region Replication
+C) Transfer Acceleration
+ANSWER: A
+EXPLANATION: SRR copies qualifying objects between buckets in one Region. CRR uses a different destination Region, while acceleration changes the transfer path.
+
+Q: [Medium] An Oregon bucket should receive ongoing replicas of new Virginia menu images. Which prerequisite applies to the two general purpose buckets?
+A) Enable versioning on both
+B) Enable website hosting on both
+C) Disable versioning at the destination
+ANSWER: A
+EXPLANATION: S3 replication tracks object versions in source and destination. A replication role and matching rule are also needed for copies to flow.
+
+Q: [Medium] A processing system should receive a signal whenever a new photo arrives under uploads/. Which feature supports this directly?
+A) A lifecycle rule filtered to the uploads/ prefix
+B) An inventory report listing all uploaded versions
+C) S3 ObjectCreated event notification with a prefix filter
+ANSWER: C
+EXPLANATION: Creation events can be filtered by key prefix and delivered to a supported destination. Lifecycle policies govern stored objects over time.
+
+Q: [Medium] Remote suppliers upload large videos over long internet paths to one central bucket. Which feature can improve transfer speed without creating another permanent bucket?
+A) S3 Transfer Acceleration
+B) S3 Object Lock
+C) Same-Region Replication
+ANSWER: A
+EXPLANATION: Acceleration routes transfers through AWS edge locations toward the bucket. Benchmark the accelerated endpoint because the benefit depends on the network path.
+
+Q: [Hard] A versioned key has v1 and v2. A user deletes it without specifying a version ID. An ordinary GET now fails. What restores v2 as current without copying data?
+A) Suspend bucket versioning and retry the GET
+B) Delete the current delete marker by its version ID
+C) Permanently remove the data version named v2
+ANSWER: B
+EXPLANATION: A simple delete adds a marker that hides older versions. Removing that marker exposes the latest surviving data version, here v2.
+
+Q: [Hard] A live replication rule was enabled today. Yesterday's objects remain absent from the destination while new uploads replicate. Which action addresses the old objects?
+A) Wait for every old version to be included automatically
+B) Run S3 Batch Replication for existing objects
+C) Increase Transfer Acceleration usage
+ANSWER: B
+EXPLANATION: Live replication normally handles eligible writes after rule creation. Batch Replication can backfill existing objects.
+
+Q: [Hard] A lab bucket hosts a public static website. Its index setting is index.html, but only Index.html exists and direct requests for Index.html work. Why does the root URL fail?
+A) The bucket requires an EC2 key pair
+B) S3 cannot serve an HTML file
+C) The index document name is case-sensitive
+ANSWER: C
+EXPLANATION: S3 keys preserve case. The configured index must match the uploaded key exactly for a directory-style request.
+
+Q: [Hard] A student has s3:GetObject permission for an SSE-KMS file, but its customer managed key denies decryption. What else is required?
+A) Effective kms:Decrypt authorization on the key
+B) s3:ListBucket alone
+C) Permission to change the website index
+ANSWER: A
+EXPLANATION: Reading encrypted content requires authorization to decrypt its data key. Object-read permission alone cannot override a KMS denial.
+
+Q: [Hard] A records team needs fixed retention that even the account root user cannot shorten for a protected version. Which setting fits?
+A) Object Lock governance mode with bypass rights
+B) Versioning alone
+C) Object Lock compliance mode
+ANSWER: C
+EXPLANATION: Compliance mode protects that version through the retention period. Governance mode permits appropriately authorized bypass and ordinary versioning allows permanent deletion.
+
+Q: [Hard] One upload occasionally produces two notifications for the same object version. Which processing design prevents duplicate billing?
+A) Assume delivery is exactly once
+B) Disable versioning and bill for every message
+C) Record the processed version and event identity before charging again
+ANSWER: C
+EXPLANATION: S3 notifications can be delivered more than once. An idempotent handler recognizes repeated delivery and avoids repeating the business operation.
+
+Q: [Very Hard / Tricky] A role signs a GET URL for 60 minutes with temporary credentials expiring in 15 minutes. No policy changes occur. How long can a new request use the link?
+A) At most 15 minutes
+B) 75 minutes
+C) Exactly 60 minutes
+ANSWER: A
+EXPLANATION: The signing credentials must remain valid when a request starts. Their earlier expiry limits the URL even though the requested lifetime is longer.
+
+Q: [Very Hard / Tricky] A versioned object version v1 is under compliance retention. An authorized writer uploads fresh content to the same key. What happens under normal Object Lock rules?
+A) Retention automatically prohibits all future versions
+B) The upload must overwrite the locked bytes
+C) A new version can become current while v1 stays protected
+ANSWER: C
+EXPLANATION: Object Lock protects individual versions. A new PUT can create a different version without changing or deleting the retained one.
+
+Q: [Very Hard / Tricky] A replication rule enables delete-marker replication. Lifecycle expiration creates a source delete marker. What should the architect expect at the destination?
+A) Every destination version is permanently removed
+B) That lifecycle-created marker is not replicated
+C) Every marker is replicated regardless of origin
+ANSWER: B
+EXPLANATION: Delete-marker replication can cover eligible user deletes. Markers created by lifecycle expiration are excluded, so destination retention needs separate planning.

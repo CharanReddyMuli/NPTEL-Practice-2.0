@@ -1,0 +1,69 @@
+Q: [Easy] Which course outcome best demonstrates the work of an AWS solutions architect?
+A) Select the highest-performance instance for every workload
+B) Justify a design against business and technical requirements
+C) Minimize the bill before identifying availability needs
+ANSWER: B
+EXPLANATION: An architect translates constraints such as availability and budget into service choices. A design review should explain why those choices satisfy the workload.
+
+Q: [Easy] A developer installs a custom operating system and web server on EC2. Which service model applies?
+A) SaaS
+B) PaaS
+C) IaaS
+ANSWER: C
+EXPLANATION: EC2 supplies virtual infrastructure. The developer controls the guest OS, runtime and application, which distinguishes this arrangement from a managed platform.
+
+Q: [Easy] Cafe staff use a finished online payroll application through a browser. Which model describes what they consume?
+A) Private hardware hosting
+B) IaaS
+C) SaaS
+ANSWER: C
+EXPLANATION: The staff consume application functionality. The provider operates the application and its underlying platform.
+
+Q: [Easy] Which AWS interface lets a student inspect a bucket visually without writing commands?
+A) AWS Management Console
+B) AWS CLI
+C) AWS SDK for Python
+ANSWER: A
+EXPLANATION: The console offers a graphical interface. The CLI accepts commands and an SDK exposes functions to application code.
+
+Q: [Medium] A cafe keeps its order database in its own data centre and connects it to a web tier in AWS. Which deployment model is this?
+A) Hybrid
+B) Entirely cloud based
+C) Entirely on premises
+ANSWER: A
+EXPLANATION: The application integrates local and cloud resources. Classify the complete deployment by where its components operate.
+
+Q: [Medium] A Python checkout application must read an object directly inside its request handler. Which choice avoids starting a separate command process?
+A) A saved console bookmark
+B) AWS SDK for Python
+C) An AWS CLI subprocess
+ANSWER: B
+EXPLANATION: An SDK makes service calls from the running program and returns structured results. A CLI subprocess adds another process and output parsing.
+
+Q: [Medium] A lab requires the same sequence of AWS operations from a shell script on ten workstations. Which interface fits directly?
+A) Console Home
+B) A graphical infrastructure map
+C) AWS CLI
+ANSWER: C
+EXPLANATION: The CLI exposes AWS operations as shell commands. A script can repeat the sequence with different parameters and check each exit status.
+
+Q: [Medium] A bakery replaces a large upfront server purchase with hourly capacity and benefits from AWS buying hardware in bulk. Which two advantages apply?
+A) Variable expense and economies of scale
+B) Faster launches and geographic redundancy
+C) Global reach and reduced network latency
+ANSWER: A
+EXPLANATION: Usage charges replace capital investment. Aggregated demand across customers gives the provider purchasing economies beyond those of one bakery.
+
+Q: [Hard] The cafe launches a trial overseas in minutes, adjusts capacity to orders and stops maintaining its own server room. Which set accounts for all three changes?
+A) Global reach and agility, less capacity guessing, and reduced data centre work
+B) Fixed regional capacity, hardware ownership and longer procurement cycles
+C) Bulk purchasing, fixed peak provisioning and local maintenance
+ANSWER: A
+EXPLANATION: Rapid expansion illustrates global deployment and speed. Adjusting resources reduces capacity forecasting risk, while AWS operates the facilities.
+
+Q: [Hard] A mock SAA-C03 blueprint lists secure, resilient and high-performing architectures. Which remaining design domain covers eliminating waste in the cafe deployment?
+A) Operational excellence
+B) Cost-optimized architectures
+C) Sustainability
+ANSWER: B
+EXPLANATION: SAA-C03 groups design decisions into four domains. Operational excellence and sustainability are Well-Architected pillars, while cost optimization completes this exam list.

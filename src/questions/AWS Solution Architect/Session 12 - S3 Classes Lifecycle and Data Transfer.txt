@@ -1,0 +1,132 @@
+Q: [Easy] Which S3 class is the usual starting point for frequently requested menu assets requiring multi-AZ storage and immediate reads?
+A) S3 Standard
+B) S3 One Zone-IA
+C) S3 Glacier Deep Archive
+ANSWER: A
+EXPLANATION: Standard supports frequent low-latency access across multiple AZs. Deep Archive needs restoration and One Zone-IA uses a single AZ.
+
+Q: [Easy] Which class automatically moves eligible objects among access tiers as their usage changes?
+A) S3 Glacier Instant Retrieval
+B) S3 Standard-IA
+C) S3 Intelligent-Tiering
+ANSWER: C
+EXPLANATION: Intelligent-Tiering monitors access patterns and moves eligible objects between tiers. It suits unpredictable demand without a fixed age schedule.
+
+Q: [Easy] Which service provides managed SFTP access for partners who must keep their existing file-transfer clients and deliver files into S3?
+A) AWS Transfer Family
+B) S3 Lifecycle
+C) AWS DataSync
+ANSWER: A
+EXPLANATION: Transfer Family exposes managed protocol endpoints for familiar clients. DataSync runs data movement tasks and Lifecycle manages stored objects.
+
+Q: [Medium] Reports are accessed rarely but require millisecond retrieval and resilience to loss of an AZ. Which IA class fits?
+A) S3 One Zone-IA
+B) S3 Glacier Flexible Retrieval
+C) S3 Standard-IA
+ANSWER: C
+EXPLANATION: Standard-IA provides immediate access with multi-AZ storage. One Zone-IA sacrifices that redundancy and Flexible Retrieval requires a restore.
+
+Q: [Medium] A cafe can regenerate thumbnails from originals. Reads are rare, instant access matters and loss of one AZ is acceptable. Which IA choice trades redundancy for savings?
+A) S3 One Zone-IA
+B) S3 Standard-IA
+C) S3 Glacier Deep Archive
+ANSWER: A
+EXPLANATION: One Zone-IA stores data in a single AZ. Reproducible thumbnails can tolerate that trade-off, while Deep Archive cannot serve an immediate request.
+
+Q: [Medium] Archived scans are normally read once a quarter but must open within milliseconds without a restore job. Which Glacier class fits?
+A) Glacier Flexible Retrieval
+B) Glacier Deep Archive
+C) Glacier Instant Retrieval
+ANSWER: C
+EXPLANATION: Instant Retrieval supports direct low-latency reads. Both other archive classes require a restore before ordinary access.
+
+Q: [Medium] A company keeps records for years and can wait up to two days for a planned retrieval. Which Glacier class targets the lowest long-term storage price?
+A) Glacier Instant Retrieval
+B) Glacier Deep Archive
+C) S3 Standard
+ANSWER: B
+EXPLANATION: Deep Archive favors very low storage cost when long restore times are acceptable. Retrieval speed and fees still matter for the total bill.
+
+Q: [Medium] A local NFS server must copy changed files to S3 nightly over an available network. Which service offers scheduled transfer tasks and verification?
+A) AWS DataSync
+B) S3 Object Lock
+C) AWS Transfer Family SFTP endpoint alone
+ANSWER: A
+EXPLANATION: DataSync handles recurring network transfers from supported file systems and can verify copied data. A protocol endpoint alone does not schedule source scans.
+
+Q: [Medium] In the syllabus's Snow Family model, what distinguishes an offline transfer appliance from online synchronization?
+A) Every byte must traverse the site's WAN
+B) Objects move solely through lifecycle rules
+C) Data travels on a physically shipped device
+ANSWER: C
+EXPLANATION: The offline model loads data locally and transports the device. It illustrates how a bandwidth-limited site can avoid a lengthy network transfer.
+
+Q: [Medium] Logs should remain available but move to a cheaper class after 90 days. Which lifecycle action should the owner choose?
+A) Expiration
+B) Transition
+C) Abort incomplete multipart uploads
+ANSWER: B
+EXPLANATION: A transition changes the storage class of eligible objects. Expiration removes or hides data depending on versioning.
+
+Q: [Medium] The static cafe lab must show a custom page when a visitor requests an absent key. Which setting serves this purpose?
+A) Configure an uploaded HTML error document in website hosting
+B) Enable replication to the same bucket
+C) Set an expiration rule on missing keys
+ANSWER: A
+EXPLANATION: The website endpoint can return a configured error document. The file must exist and be readable under the site's access configuration.
+
+Q: [Hard] A 10 MB Standard object should move directly to Standard-IA at day 10 using Lifecycle. Which change meets the minimum age rule?
+A) Move at day 1 with a prefix filter
+B) Transition at day 30 or later
+C) Enable versioning to remove the age rule
+ANSWER: B
+EXPLANATION: Lifecycle requires at least 30 days before transitioning Standard objects to Standard-IA. Prefix selection and versioning do not shorten that interval.
+
+Q: [Hard] A team archives data to Glacier Flexible Retrieval. It needs a small object back in minutes when capacity permits. Which retrieval tier should it request?
+A) Standard
+B) Bulk
+C) Expedited
+ANSWER: C
+EXPLANATION: Expedited is the minutes-scale retrieval option for eligible Flexible Retrieval objects. Standard and Bulk generally operate on an hours scale.
+
+Q: [Hard] A Deep Archive object is needed as soon as possible. Which supported restore tier is typically faster for this class?
+A) Expedited
+B) Standard
+C) Bulk
+ANSWER: B
+EXPLANATION: Deep Archive offers Standard and Bulk restores. Standard typically takes about 12 hours versus up to about 48 hours for Bulk, and Expedited is unavailable.
+
+Q: [Hard] An unversioned bucket stores temporary files under temp/ and permanent files under orders/. Which rule deletes only the temporary files after 45 days?
+A) Expire objects with prefix temp/ after 45 days
+B) Expire the entire bucket after 45 days
+C) Transition temp/ to Standard-IA after 45 days
+ANSWER: A
+EXPLANATION: A prefix filter confines expiration to the intended keys. A transition would preserve the temporary data and continue storage charges.
+
+Q: [Hard] A student uploads a static menu page and embeds server-side PHP that calculates the order total. What change makes the design workable?
+A) Enable website hosting and set the PHP content type on the object
+B) Rename the PHP file to index.html and configure it as the index
+C) Keep static assets in S3 and execute the PHP on a web server such as EC2
+ANSWER: C
+EXPLANATION: S3 website hosting serves stored content. Server-side code needs a runtime such as the cafe's Apache and PHP environment.
+
+Q: [Hard] A regional outage plan requires an independent copy of static cafe assets and automatic ageing of old destination copies. Which design covers both?
+A) Cross-Region Replication plus destination lifecycle rules
+B) Source lifecycle rules alone
+C) Same-Region Replication plus Transfer Acceleration
+ANSWER: A
+EXPLANATION: CRR supplies the geographic copy. Destination lifecycle configuration controls ageing there because bucket lifecycle settings are separate from object replication.
+
+Q: [Very Hard / Tricky] A versioned bucket expires current objects after 60 days, yet old data versions keep accumulating. Which rule targets those stored historical bytes?
+A) Another current-version expiration rule
+B) NoncurrentVersionExpiration
+C) Transition current versions to Standard-IA
+ANSWER: B
+EXPLANATION: Current expiration normally inserts a delete marker in a versioning-enabled bucket. A noncurrent expiration rule permanently removes eligible historical versions.
+
+Q: [Very Hard / Tricky] A file in Glacier Flexible Retrieval is restored for seven days. The team needs a permanent immediately readable Standard copy. What must it do before the restored copy expires?
+A) Wait for the restore period to end
+B) Copy the restored object into S3 Standard
+C) Change the website index document
+ANSWER: B
+EXPLANATION: A restore makes a temporary readable copy while the archive remains. Copying the accessible data into Standard creates a persistent online object.

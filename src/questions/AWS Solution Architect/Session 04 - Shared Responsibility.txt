@@ -1,0 +1,69 @@
+Q: [Easy] Who replaces a failed physical disk in an AWS-operated EC2 host?
+A) The IAM group administrator
+B) AWS
+C) The instance owner
+ANSWER: B
+EXPLANATION: AWS maintains the physical infrastructure. Customers manage the resources and software they deploy on it.
+
+Q: [Easy] Who installs guest OS updates on a self-managed EC2 web server?
+A) The processor manufacturer
+B) The customer
+C) AWS data centre staff
+ANSWER: B
+EXPLANATION: EC2 gives customers control of the guest system. That control includes maintaining its packages and patches.
+
+Q: [Easy] Which step adds another verification factor to root sign-in?
+A) Rename the account
+B) Create an IAM group
+C) Enable MFA for root
+ANSWER: C
+EXPLANATION: MFA requires additional proof of identity beyond a password. A group changes permissions for its members.
+
+Q: [Medium] A team moves from self-managed EC2 to a PaaS offering that patches its managed runtime. Which task still belongs to the team?
+A) Patching the managed runtime under that agreement
+B) Replacing host network cards
+C) Correcting defects in its application code
+ANSWER: C
+EXPLANATION: The platform takes over specified runtime maintenance. The customer still owns its code and application configuration.
+
+Q: [Medium] An S3 bucket contains private student records. Who must decide which staff may read them?
+A) The bucket owner
+B) AWS facilities staff
+C) The hardware supplier
+ANSWER: A
+EXPLANATION: AWS operates the storage infrastructure. The customer defines legitimate readers and implements access policies.
+
+Q: [Medium] A standalone account owner has enabled root MFA. Which practice is appropriate for routine administration?
+A) Create permanent root keys for every script
+B) Use a separate authorized identity with limited permissions
+C) Share root sign-in among administrators
+ANSWER: B
+EXPLANATION: Routine work should use individually accountable identities with appropriate permissions. Reserve root for tasks requiring its authority.
+
+Q: [Medium] What happens when a basic CloudWatch estimated-charge alarm enters ALARM with an email notification configured and confirmed?
+A) It imposes a spending ceiling
+B) It terminates every instance
+C) It sends an alert
+ANSWER: C
+EXPLANATION: The threshold triggers the configured notification. Resources can continue accruing charges until someone or an automation acts.
+
+Q: [Hard] Billing alerts are enabled, but an engineer in Mumbai cannot find the AWS estimated charges metric. Where should the engineer look?
+A) Only the Region with the highest charges
+B) US East (N. Virginia)
+C) Each AZ separately
+ANSWER: B
+EXPLANATION: CloudWatch publishes billing metrics in us-east-1. Their scope can include worldwide charges even though the metric appears in one Region.
+
+Q: [Hard] A self-managed server runs an outdated Apache package and its physical host needs firmware maintenance. Which assignment is correct?
+A) Customer handles Apache, AWS handles physical firmware
+B) AWS handles both because EC2 is rented
+C) AWS handles Apache, customer handles physical firmware
+ANSWER: A
+EXPLANATION: Apache is customer-installed guest software. The firmware belongs to the physical infrastructure operated by AWS.
+
+Q: [Very Hard / Tricky] A vendor promises automatic platform patching. The customer grants every employee access to confidential reports. Which conclusion follows under shared responsibility?
+A) The customer must narrow report permissions
+B) Platform patching transfers access decisions to AWS
+C) Root MFA automatically limits employee access
+ANSWER: A
+EXPLANATION: Patching and authorization solve different problems. A managed platform can be fully patched while customer-defined permissions still expose reports.

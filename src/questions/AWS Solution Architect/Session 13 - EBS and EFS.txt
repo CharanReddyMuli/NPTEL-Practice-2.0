@@ -1,0 +1,132 @@
+Q: [Easy] Which EBS type provides general-purpose SSD storage with adjustable IOPS and throughput for a typical boot disk?
+A) gp3
+B) st1
+C) sc1
+ANSWER: A
+EXPLANATION: gp3 supports boot volumes and performance tuning. The HDD-based st1 and sc1 types are unsuitable as boot devices.
+
+Q: [Easy] Which service provides a shared NFS file system for several Linux EC2 instances?
+A) EC2 instance store
+B) Amazon EFS
+C) A standard single-attached gp3 volume
+ANSWER: B
+EXPLANATION: EFS exposes a shared file namespace to multiple clients. Instance store is host-local and gp3 is an attached block device.
+
+Q: [Easy] What is an EBS snapshot primarily used for?
+A) Sharing live files through NFS
+B) Creating a point-in-time backup of a volume
+C) Allocating a persistent public IP
+ANSWER: B
+EXPLANATION: A snapshot preserves volume data at a point in time. It can be used to create replacement volumes later.
+
+Q: [Medium] A transactional database needs sustained high random IOPS and predictable low latency beyond the selected gp3 configuration. Which EBS type fits?
+A) io2 Provisioned IOPS SSD
+B) st1 Throughput Optimized HDD
+C) sc1 Cold HDD
+ANSWER: A
+EXPLANATION: io2 targets demanding transactional I/O. HDD options favor large sequential operations and perform poorly for frequent small random requests.
+
+Q: [Medium] A frequently used log analytics job streams large sequential files from an EBS data disk. Which HDD type targets high throughput?
+A) gp3 as an HDD
+B) sc1
+C) st1
+ANSWER: C
+EXPLANATION: Throughput Optimized HDD is designed for frequent sequential workloads. Cold HDD targets less active data and gp3 uses SSDs.
+
+Q: [Medium] A team wants the lower-cost EBS HDD class for infrequently scanned, large sequential datasets. Which choice fits?
+A) st1
+B) sc1
+C) io2
+ANSWER: B
+EXPLANATION: Cold HDD trades performance for lower storage cost on infrequently accessed data. st1 prioritizes active streaming workloads.
+
+Q: [Medium] A cache can be rebuilt after host loss and needs temporary local disk performance. Which storage is appropriate?
+A) S3 Glacier Deep Archive
+B) EC2 instance store
+C) An EBS snapshot alone
+ANSWER: B
+EXPLANATION: Instance store uses local storage tied to the host. It suits disposable scratch data because it can be lost on stop or host failure.
+
+Q: [Medium] In the EFS lab, which resource provides a network interface through which EC2 clients access the file system in an AZ?
+A) EBS snapshot
+B) EC2 key pair
+C) Mount target
+ANSWER: C
+EXPLANATION: A mount target provides an IP endpoint for NFS access. Regional EFS can have mount targets in multiple AZs.
+
+Q: [Medium] A lab instance can resolve its EFS name but NFS traffic times out. Which inbound rule should the mount target security group allow from the client group?
+A) TCP 443
+B) TCP 2049
+C) TCP 22
+ANSWER: B
+EXPLANATION: NFS uses TCP port 2049. Allowing that port from the client security group permits mounts when routing and client egress also work.
+
+Q: [Medium] An EFS workload needs low latency per file operation. Which performance mode is the recommended starting point?
+A) Max I/O
+B) General Purpose
+C) Provisioned throughput
+ANSWER: B
+EXPLANATION: General Purpose provides low per-operation latency. Max I/O is a previous-generation performance mode and Provisioned is a throughput setting.
+
+Q: [Hard] A lab creates a 10 GiB test file with fio but the EFS metrics show no writes. Which check most directly confirms the target path was actually on EFS?
+A) Check whether the mount target exists in the console
+B) Use findmnt -T on the test path and confirm an NFS mount
+C) Compare the size of the file with the planned fio workload
+ANSWER: B
+EXPLANATION: A directory can exist on the local disk even if mounting failed. Checking the backing file system distinguishes local writes from EFS traffic.
+
+Q: [Hard] An EBS volume in AZ A is needed by a new instance in AZ B. Which approach works while keeping the original volume?
+A) Snapshot the volume and create a volume from it in AZ B
+B) Enable Multi-Attach across the Region
+C) Directly attach the AZ A volume across zones
+ANSWER: A
+EXPLANATION: EBS attachments stay within an AZ. A regional snapshot can create an independent volume in the destination zone.
+
+Q: [Hard] A volume has snapshots S1 and S2. S2 was incremental. What happens to S2 when S1 is deleted successfully?
+A) S2 remains restorable with all blocks needed for its state
+B) S2 automatically becomes an empty volume
+C) S2 loses every unchanged block
+ANSWER: A
+EXPLANATION: EBS retains blocks still referenced by surviving snapshots. Incremental storage reduces duplication while preserving independent restore points.
+
+Q: [Hard] A team must migrate an existing unencrypted EBS volume to encrypted storage. Which method works?
+A) Enable encryption by default and reboot the existing instance
+B) Enable encryption in place on the existing volume
+C) Snapshot it, create an encrypted replacement volume and switch attachments safely
+ANSWER: C
+EXPLANATION: Existing unencrypted volumes cannot be converted in place. A new encrypted volume can be created from the snapshot and substituted after a consistent cutover.
+
+Q: [Hard] Two supported Nitro instances need simultaneous block access to one io2 volume using cluster-aware software. Which arrangement is valid?
+A) Mount a snapshot as a writable shared disk
+B) Attach one gp3 volume to both in different AZs
+C) Enable Multi-Attach with both instances in the volume's AZ
+ANSWER: C
+EXPLANATION: Multi-Attach supports eligible Provisioned IOPS volumes on compatible instances in the same AZ. The application must coordinate concurrent writes.
+
+Q: [Hard] An EFS application has sharp, unpredictable throughput peaks and the team wants automatic adjustment independent of stored size. Which mode fits?
+A) Elastic throughput
+B) Fixed Provisioned throughput
+C) Bursting throughput based on storage and credits
+ANSWER: A
+EXPLANATION: Elastic throughput adjusts to workload activity. Bursting depends on stored data and credits, while Provisioned requires selecting a throughput level.
+
+Q: [Hard] A Regional EFS workload needs frequently accessed files, occasionally used files and very cold long-lived files in the same namespace. Which approach fits?
+A) Move files into separate EBS snapshots and keep the same live paths automatically
+B) Switch to One Zone to activate all three tiers
+C) Use EFS Standard, Infrequent Access (IA) and Archive with eligible lifecycle settings
+ANSWER: C
+EXPLANATION: An eligible Regional file system can tier files while retaining their paths. EFS Archive requires a compatible configuration including Elastic throughput.
+
+Q: [Very Hard / Tricky] Two servers mount an ordinary single-host file system on one Multi-Attach io2 device and both update its metadata. What is the principal risk?
+A) Each server silently receives a private volume copy
+B) EBS automatically serializes all file system transactions
+C) File system corruption without coordinated writes
+ANSWER: C
+EXPLANATION: Multi-Attach shares blocks. Independent file system caches and metadata updates can conflict, so use cluster-aware coordination or a managed shared file system.
+
+Q: [Very Hard / Tricky] A Regional EFS client in AZ B needs a local endpoint. Two subnets exist in B, and a mount target already exists in the first. What should the architect do for clients in the second subnet of the same VPC?
+A) Use the existing target with suitable network access
+B) Create a second target for the same file system in AZ B
+C) Convert the Regional file system to One Zone
+ANSWER: A
+EXPLANATION: A Regional EFS file system supports one mount target per AZ. Clients in other subnets of that AZ can reach it when security and routing permit.

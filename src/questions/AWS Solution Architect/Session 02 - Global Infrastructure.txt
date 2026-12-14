@@ -1,0 +1,83 @@
+Q: [Easy] On the AWS infrastructure map, what does a geographic area such as Asia Pacific (Mumbai) represent?
+A) An edge cache
+B) A Region
+C) A single server room
+ANSWER: B
+EXPLANATION: A Region is a geographic deployment area containing multiple Availability Zones. Its name identifies a broader location than an individual facility.
+
+Q: [Easy] Two servers must remain in one Region but occupy separate infrastructure failure domains. Which boundary should separate them?
+A) Availability Zones
+B) Object prefixes
+C) IAM groups
+ANSWER: A
+EXPLANATION: Availability Zones provide physically separate infrastructure within a Region. Logical names and permissions cannot isolate a power failure.
+
+Q: [Easy] Which component normally serves a cached CloudFront image close to a viewer?
+A) An EBS volume
+B) An EC2 placement group
+C) An edge location
+ANSWER: C
+EXPLANATION: CloudFront uses points of presence to serve cached content. A cache hit can avoid the trip back to the origin.
+
+Q: [Medium] A studio needs supported EC2 compute near a particular city, closer than the parent Region. Which infrastructure extension should it investigate?
+A) CloudFront cache alone
+B) Another security group
+C) AWS Local Zone
+ANSWER: C
+EXPLANATION: A Local Zone places selected resources near a metropolitan area. An edge cache can accelerate delivery but cannot host the requested EC2 instance.
+
+Q: [Medium] A team sees three AZs in a Region on the map. What should it conclude about the number of physical data centres?
+A) There are exactly three
+B) All three AZs share one building
+C) There are at least three, possibly more
+ANSWER: C
+EXPLANATION: Each AZ contains one or more discrete data centres. Counting AZs establishes a lower bound without revealing the exact facility count.
+
+Q: [Medium] A required instance family is unavailable in the nearest Region. What should the architect compare first among legally eligible alternatives?
+A) The number of IAM users
+B) Regional service and instance availability
+C) The length of each Region code
+ANSWER: B
+EXPLANATION: A Region must offer the required resources before latency or price can make it viable. Availability can vary across Regions and zones.
+
+Q: [Medium] A cafe serves customers in Chennai. Two compliant Regions offer the same services and price. Which measurement best guides an interactive checkout deployment?
+A) Number of edge sites worldwide
+B) Round-trip time from representative customers
+C) Distance from the developer's home
+ANSWER: B
+EXPLANATION: Checkout involves requests and responses. Measuring the customer network path captures routing effects that a map alone misses.
+
+Q: [Medium] An architect changes the console Region and an EC2 instance disappears from the list. What should be checked first?
+A) The instance list in the original Region
+B) The account root password
+C) The nearest CloudFront cache
+ANSWER: A
+EXPLANATION: EC2 inventory is regional. Changing the console selection changes the view and leaves the running instance in its launch Region.
+
+Q: [Hard] Policy limits storage to country X and checkout latency to 50 ms. Which Region qualifies if all offer the required services?
+A) In X, 42 ms, moderate price
+B) In X, 65 ms, lowest domestic price
+C) Outside X, 18 ms, lowest price
+ANSWER: A
+EXPLANATION: Both constraints are mandatory. The overseas option violates residency and the cheaper domestic option exceeds the latency ceiling.
+
+Q: [Hard] An application must continue after losing an entire AWS Region. Which design provides the necessary geographic separation?
+A) A second Region with usable data and tested failover
+B) Two AZs with automatic failover in the original Region
+C) Three racks with independent local backups in one AZ
+ANSWER: A
+EXPLANATION: An outage affecting all zones defeats a single-Region deployment. The second Region needs data and a verified way to receive traffic.
+
+Q: [Hard] A global site caches photos successfully, yet personalized uncached requests remain slow abroad. What best explains the difference?
+A) Each edge location runs a full application replica
+B) Caching moves the database into every Local Zone
+C) Dynamic requests still travel to the distant origin
+ANSWER: C
+EXPLANATION: A nearby cache shortens the path for reusable responses. Requests requiring fresh computation can still depend on the origin's location.
+
+Q: [Very Hard / Tricky] Two eligible Regions cost $0.08 and $0.10 per compute hour. Monthly transfer costs are $55 and $20 respectively. For 1,000 hours with identical latency, which costs less?
+A) The first by $20
+B) The second by $15
+C) The second by $35
+ANSWER: B
+EXPLANATION: The first totals $80 + $55 = $135. The second totals $100 + $20 = $120. Comparing compute rates alone reverses the result.

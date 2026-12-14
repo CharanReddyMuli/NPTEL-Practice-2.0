@@ -1,0 +1,111 @@
+Q: [Easy] Which AWS service stores private container images for later deployment?
+A) Amazon EKS
+B) Amazon ECR
+C) Amazon ECS
+ANSWER: B
+EXPLANATION: Elastic Container Registry stores images and their versions. ECS and EKS orchestrate workloads that consume images.
+
+Q: [Easy] Which term describes a running instance of a container image?
+A) Container
+B) Registry
+C) Image tag
+ANSWER: A
+EXPLANATION: The image packages software and dependencies. Starting it creates a container with running processes.
+
+Q: [Easy] Which AWS service offers a managed Kubernetes control plane?
+A) Elastic Beanstalk
+B) Amazon ECR
+C) Amazon EKS
+ANSWER: C
+EXPLANATION: EKS provides managed Kubernetes APIs and control-plane components. A registry stores images and Beanstalk manages application environments.
+
+Q: [Medium] An ECS application needs a blueprint specifying its image, CPU, memory and port mappings. What should be registered?
+A) Cluster name
+B) ECR repository policy
+C) Task definition
+ANSWER: C
+EXPLANATION: A task definition describes the containers and runtime requirements. ECS launches tasks from a chosen revision.
+
+Q: [Medium] A cafe needs three ECS web tasks kept running after individual failures. Which component maintains the desired count?
+A) ECR image tag
+B) Standalone task definition
+C) ECS service
+ANSWER: C
+EXPLANATION: A service schedules and replaces tasks to maintain the requested count. A definition describes what to run without supervising it.
+
+Q: [Medium] Which ECS construct logically groups tasks and services for scheduling?
+A) Container entry point
+B) Cluster
+C) Image layer
+ANSWER: B
+EXPLANATION: A cluster provides a logical home for workloads. It can support different compute choices, including serverless capacity.
+
+Q: [Medium] An instructor needs one container to calculate a report and exit once. Which ECS approach avoids restarting a successful run?
+A) Set a service desired count of one indefinitely
+B) Push the image to ECR only
+C) Run a standalone task
+ANSWER: C
+EXPLANATION: A standalone task can finish and remain stopped. A continuing service tries to restore its desired number of running tasks.
+
+Q: [Medium] An organization requires Kubernetes manifests and its existing Kubernetes tools. Which orchestration choice preserves those interfaces?
+A) Native ECS task definitions
+B) Amazon EKS
+C) Amazon ECR alone
+ANSWER: B
+EXPLANATION: EKS exposes the Kubernetes API. Native ECS uses a different workload specification and ECR supplies storage.
+
+Q: [Medium] A team wants to upload application code to a supported platform that provisions an environment and manages deployment. Which service fits?
+A) AWS Elastic Beanstalk
+B) An EC2 key pair
+C) Amazon ECR
+ANSWER: A
+EXPLANATION: Beanstalk provisions and coordinates resources for an application on a supported platform. A registry alone cannot deploy or operate it.
+
+Q: [Medium] An ECS workload requires a custom host kernel module. Which compute choice gives the team the necessary host control?
+A) ECR with an immutable tag
+B) ECS on self-managed EC2 instances
+C) ECS on Fargate
+ANSWER: B
+EXPLANATION: EC2 lets the team configure the host operating system. Fargate abstracts the underlying host and does not expose kernel administration.
+
+Q: [Hard] A team wants native ECS scheduling, no worker fleet administration and an AWS registry. Which combination meets all requirements?
+A) ECS service on self-maintained EC2 with ECR
+B) ECS service on Fargate with ECR
+C) EKS on managed EC2 nodes with ECR
+ANSWER: B
+EXPLANATION: ECS handles scheduling, Fargate supplies managed compute and ECR stores images. The other options retain EC2 workers or change the orchestrator.
+
+Q: [Hard] A Kubernetes application runs on an EKS managed node group. Which statement distinguishes its control plane from its workers?
+A) AWS operates the control plane and the node group supplies EC2 workers
+B) The node group replaces the Kubernetes API
+C) The control plane stores all images instead of ECR
+ANSWER: A
+EXPLANATION: The managed control plane coordinates the cluster. Managed node groups automate aspects of EC2 worker lifecycle while the workloads run on those nodes.
+
+Q: [Hard] A cafe pushes image v2 to ECR. Its ECS service still references a task definition pinned to v1's digest. Which action deploys v2?
+A) Register a revision referencing v2 and update the service
+B) Increase desired count using the existing revision
+C) Rename the ECS cluster
+ANSWER: A
+EXPLANATION: A digest identifies fixed image content. Scaling the existing definition launches more v1 tasks, so the deployment must reference a changed definition.
+
+Q: [Hard] A logging sidecar must start alongside every application container and share the same ECS task lifecycle. How should the team package them?
+A) Place two images in the same registry repository only
+B) Define both containers in one task definition
+C) Create two unrelated services with equal desired counts
+ANSWER: B
+EXPLANATION: A task can group related containers into one scheduling unit. Equal counts in separate services do not guarantee one sidecar beside each application.
+
+Q: [Hard] A team wants Kubernetes scheduling for compatible stateless pods without operating EC2 nodes. Which pairing meets both requirements?
+A) EKS with Fargate profiles
+B) ECR with an EKS node group only and no cluster
+C) ECS on EC2
+ANSWER: A
+EXPLANATION: EKS supplies Kubernetes orchestration. Fargate profiles select eligible pods for managed compute, removing the need for a customer-operated node fleet for those pods.
+
+Q: [Very Hard / Tricky] A Fargate-backed ECS service keeps four tasks running. Traffic triples and all four remain healthy. No scaling policy is configured. What should the team expect?
+A) Fargate automatically triples the desired count
+B) ECR starts extra tasks when image pulls increase
+C) The service targets four until its desired count changes
+ANSWER: C
+EXPLANATION: Fargate provisions compute for requested tasks. Adjusting the number of application replicas requires a scaling mechanism or an explicit service update.

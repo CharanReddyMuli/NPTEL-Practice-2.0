@@ -1,0 +1,90 @@
+Q: [Easy] Which principle grants a lab student only the actions needed for the assigned exercise?
+A) Least privilege
+B) Universal administration
+C) Shared ownership of root credentials
+ANSWER: A
+EXPLANATION: Least privilege limits actions, resources and conditions to the task. It reduces the impact of mistakes.
+
+Q: [Easy] Which IAM download summarizes password, MFA and access key status for users across an account?
+A) Credential report
+B) EC2 instance inventory
+C) S3 object list
+ANSWER: A
+EXPLANATION: The credential report provides account-wide credential metadata. It helps identify unused keys and users without MFA.
+
+Q: [Medium] In the IAM lab, a user should inspect EC2 instances but never start or stop them. Which group fits?
+A) EC2 full-access group
+B) S3 upload-only group
+C) EC2 describe-only group
+ANSWER: C
+EXPLANATION: Describe actions support inspection. Start and stop are separate actions that a read-only exercise does not require.
+
+Q: [Medium] A company wants to identify S3 policies that grant access outside its trusted organization. Which tool should it configure?
+A) IAM credential report
+B) IAM Access Analyzer
+C) IAM password policy
+ANSWER: B
+EXPLANATION: An external access analyzer evaluates supported resource policies against a zone of trust. Credential age alone cannot identify external sharing.
+
+Q: [Medium] Which service organizes multiple AWS accounts into organizational units for centralized governance?
+A) AWS STS
+B) AWS Organizations
+C) Amazon ECS
+ANSWER: B
+EXPLANATION: Organizations groups accounts and supports policies applied through the hierarchy. STS supplies credentials and ECS manages containers.
+
+Q: [Medium] A lab administrator removes a student from the only group allowing uploads. What should a fresh test show once changes propagate?
+A) The entire bucket disappears
+B) The permission stays until the password changes
+C) Upload denied
+ANSWER: C
+EXPLANATION: The student loses the group's allow. With no other grant, a new upload is implicitly denied.
+
+Q: [Medium] An old IAM access key is confirmed unused. What is the safest routine cleanup sequence when checking for overlooked dependencies?
+A) Keep it active indefinitely
+B) Deactivate, monitor for problems, then delete
+C) Copy it to another user before deletion
+ANSWER: B
+EXPLANATION: Deactivation stops use while allowing recovery if a missed dependency appears. Deletion permanently removes the obsolete key.
+
+Q: [Hard] A legacy integration requires a long-term access key and must stay available during planned rotation. One key slot is free. Which sequence fits?
+A) Create replacement, deploy and test, then deactivate and remove old key
+B) Rotate only the console password
+C) Delete the active key before creating a replacement
+ANSWER: A
+EXPLANATION: Overlapping valid keys permit a tested switch. A password change does not replace programmatic credentials.
+
+Q: [Hard] An administrator in a member account is allowed all EC2 actions by IAM. An applicable SCP denies termination. What happens to a termination request?
+A) Allowed after switching to the CLI
+B) Denied despite administrator permissions
+C) Allowed because administrator access overrides SCPs
+ANSWER: B
+EXPLANATION: An SCP restricts the maximum permissions in member accounts. Changing interfaces leaves the same authorization check in place.
+
+Q: [Hard] An SCP allows S3 reads throughout a member account. A new IAM user has no applicable grants. Can the user read a private object?
+A) Yes, the SCP grants reads directly
+B) Yes, after creating an access key
+C) No, an applicable allow is still required
+ANSWER: C
+EXPLANATION: An SCP sets the outer limit of available permissions. An identity or resource policy must provide an actual grant.
+
+Q: [Hard] The instructor wants to prove a support group has least privilege. Which lab test provides the strongest evidence for its intended read-only scope?
+A) As a member, verify sign-in and check that the resource appears
+B) As root, test both operations and infer the group permissions
+C) As a member, test a permitted read and a prohibited change on a test resource
+ANSWER: C
+EXPLANATION: Positive and negative checks test both required functionality and a meaningful restriction. Root and login tests cannot establish group authorization.
+
+Q: [Very Hard / Tricky] An SCP denies a service at the organization root. Which principal is outside SCP enforcement by virtue of its account location?
+A) A user in the management account
+B) The root user of a member account
+C) An administrator in a member account
+ANSWER: A
+EXPLANATION: SCPs do not restrict identities in the management account. Member account root users and ordinary administrators remain subject to applicable SCPs.
+
+Q: [Very Hard / Tricky] An analyzer trusts the entire organization. A bucket grants a different account inside that organization access. Why might there be no external access finding?
+A) The recipient is inside the configured trust zone
+B) The analyzer checks passwords only
+C) The grant necessarily failed
+ANSWER: A
+EXPLANATION: External access findings depend on the chosen boundary. An internal grant may still require business review even when it produces no external finding.

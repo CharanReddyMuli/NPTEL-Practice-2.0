@@ -1,0 +1,125 @@
+Q: [Easy] Which EC2 launch choice supplies the initial operating system and installed software?
+A) Instance type
+B) Security group
+C) Amazon Machine Image
+ANSWER: C
+EXPLANATION: An AMI provides a bootable configuration. The instance type determines compute resources and the security group governs traffic.
+
+Q: [Easy] A student downloads a Linux EC2 key pair for SSH. Which part must remain confidential on the client?
+A) Private key
+B) Instance ID
+C) Public key
+ANSWER: A
+EXPLANATION: The private key proves possession during authentication. The matching public key can be installed on the server.
+
+Q: [Easy] Which EC2 feature filters traffic to a cafe web server's network interface?
+A) User data
+B) AMI catalog
+C) Security group
+ANSWER: C
+EXPLANATION: Security groups apply allowed traffic rules to associated interfaces. Boot scripts and images configure software.
+
+Q: [Medium] A cafe wants Apache installed automatically at first launch on a cloud-init Linux image. Where should the installation script go?
+A) Elastic IP description
+B) User data
+C) Key pair name
+ANSWER: B
+EXPLANATION: Cloud-init can run launch instructions from user data. This bootstraps packages before the server handles requests.
+
+Q: [Medium] Which service endpoint can software on an EC2 instance use to discover its own instance ID without hardcoding it?
+A) Instance Metadata Service
+B) ECR registry endpoint
+C) S3 website endpoint
+ANSWER: A
+EXPLANATION: IMDS exposes instance-specific attributes locally. The instance can discover its identity each time a copy of the image boots.
+
+Q: [Medium] A vendor must allowlist one public IPv4 address that can move to a replacement instance in the same Region. Which resource fits?
+A) Primary private address alone
+B) Elastic IP address
+C) Automatically assigned public IPv4 address
+ANSWER: B
+EXPLANATION: An Elastic IP remains allocated to the account until released and can be reassociated. An automatic public address lacks that control.
+
+Q: [Medium] Which lifecycle action shuts down an EBS-backed instance while retaining it for a later start?
+A) Reboot
+B) Terminate
+C) Stop
+ANSWER: C
+EXPLANATION: A stopped instance retains its identity and EBS volumes. Termination ends the instance and reboot restarts the OS immediately.
+
+Q: [Medium] Apache listens on TCP 80. Only the instructor needs SSH from one fixed IP. Which inbound rules fit a public HTTP lab?
+A) 80 from the internet and 22 from the instructor's /32
+B) 22 from everyone and 80 from the instructor only
+C) 443 from everyone and no other rules
+ANSWER: A
+EXPLANATION: HTTP clients need the actual listening port. A /32 restricts IPv4 SSH access to one source address.
+
+Q: [Medium] An EC2 instance shows running, but Apache is still installing. Which test best confirms the cafe application is ready?
+A) Verify the instance passed its infrastructure status checks
+B) Fetch the menu URL and verify its expected content
+C) Verify the security group has an inbound HTTP rule
+ANSWER: B
+EXPLANATION: Running describes the virtual machine. An application request checks that the web server and menu have finished initializing.
+
+Q: [Medium] A developer wants to restart Linux while keeping its automatically assigned public IPv4 address under normal EC2 behavior. Which operation fits?
+A) Terminate and relaunch
+B) Reboot
+C) Stop and start
+ANSWER: B
+EXPLANATION: A reboot keeps the instance on its host and retains its addresses. A stop followed by start normally changes the automatic public IPv4 address.
+
+Q: [Hard] A dynamic cafe site works locally on port 80. Public routing and addressing are correct, but its only inbound rule permits TCP 443. Which change enables the intended HTTP test?
+A) Replace the instance key pair
+B) Add outbound TCP 443 only
+C) Allow inbound TCP 80 from the test client
+ANSWER: C
+EXPLANATION: The incoming request targets port 80. An HTTPS rule covers a different destination port and SSH credentials do not affect HTTP.
+
+Q: [Hard] A security group allows inbound web requests but has no outbound rules. Assuming other network controls permit traffic, what happens to replies and new outbound connections?
+A) Both pass once any inbound rule exists
+B) Both require an explicit outbound rule
+C) Replies pass, new outbound connections are blocked
+ANSWER: C
+EXPLANATION: Security groups track connections and permit return traffic. Independently initiated outbound requests still require an applicable outbound rule.
+
+Q: [Hard] A cafe AMI exists in Virginia. The instructor asks for an independent launch from that image in Oregon. What should the student do?
+A) Copy the AMI to Oregon and launch from the regional copy
+B) Use the Virginia AMI ID directly in Oregon
+C) Move the source Elastic IP to Oregon
+ANSWER: A
+EXPLANATION: AMIs are regional resources. Copying creates a destination image with its own identifier for the Oregon launch.
+
+Q: [Hard] The copied cafe image serves HTML, but the menu receives AccessDenied on an AWS configuration read. The original instance used CafeRole and the new instance has no profile. What should change?
+A) Copy the original SSH private key to Apache
+B) Associate a profile containing the appropriately authorized role
+C) Allocate a second public address
+ANSWER: B
+EXPLANATION: An AMI captures disk contents. The instance profile is a launch or instance setting, so the new server needs its own association for temporary credentials.
+
+Q: [Hard] A cloud-init script installed Apache once. Editing user data on a stopped instance and starting it did not rerun the script. Why?
+A) EC2 erases user data on every stop
+B) Only the root account can run startup scripts
+C) Default user-data scripts normally run only on first boot
+ANSWER: C
+EXPLANATION: Standard cloud-init user scripts run once per instance by default. Repeated execution requires a suitable boot configuration or explicit rerun.
+
+Q: [Hard] An IMDSv2-only instance rejects a metadata request with HTTP 401. Which step is missing from a direct client that supplied no token?
+A) Obtain an IMDSv2 token and include it with the metadata request
+B) Attach an IAM policy allowing EC2 describe requests
+C) Send the instance ID as a password with the metadata request
+ANSWER: A
+EXPLANATION: IMDSv2 uses a session token obtained through a local PUT request. Subsequent metadata reads must present that token.
+
+Q: [Very Hard / Tricky] A cafe replaces a failed instance in the same AZ. The old Elastic IP is still allocated, but the replacement has an automatic public address. What preserves the vendor's allowlist?
+A) Reassociate the retained Elastic IP with the replacement
+B) Give the replacement the same Name tag
+C) Release the Elastic IP and request a random new one
+ANSWER: A
+EXPLANATION: Allocation preserves control of the original address. Association directs it to the replacement, while release risks losing the allowlisted value.
+
+Q: [Very Hard / Tricky] A terminated lab server had an EBS root volume marked DeleteOnTermination=true and a data volume marked false. No snapshots exist. What remains recoverable as an existing volume?
+A) Only the root volume
+B) Only the data volume
+C) Both volumes because EBS persists
+ANSWER: B
+EXPLANATION: Termination evaluates each attachment separately. The root volume is deleted and the data volume remains available for attachment in its AZ.

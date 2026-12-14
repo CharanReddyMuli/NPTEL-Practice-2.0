@@ -1,0 +1,118 @@
+Q: [Easy] Which AWS service issues temporary security credentials when AssumeRole succeeds?
+A) Amazon ECR
+B) Amazon EFS
+C) AWS STS
+ANSWER: C
+EXPLANATION: Security Token Service returns a time-limited credential set for the assumed role. The caller uses it to make authorized requests.
+
+Q: [Easy] Which role document identifies principals permitted to assume the role?
+A) Password policy
+B) Billing policy
+C) Trust policy
+ANSWER: C
+EXPLANATION: A trust policy defines who may enter the role. Permissions policies govern what the resulting session can do.
+
+Q: [Easy] What container associates an IAM role with an EC2 instance?
+A) AMI snapshot
+B) Instance profile
+C) Placement group
+ANSWER: B
+EXPLANATION: An instance profile carries a role for EC2. The image supplies software and placement affects physical location.
+
+Q: [Medium] An application signs requests with a temporary access key ID and secret key. Which additional STS value must accompany them?
+A) SSH private key
+B) Session token
+C) IAM user password
+ANSWER: B
+EXPLANATION: STS credentials include a session token. Omitting it leaves the temporary credential set incomplete.
+
+Q: [Medium] Employees want to use their existing corporate identity provider for AWS access. Which approach avoids a separate IAM user per employee?
+A) A common root access key
+B) Identity federation into roles
+C) A shared IAM console password
+ANSWER: B
+EXPLANATION: Federation uses identity assertions from a trusted provider. Employees receive temporary role sessions mapped to their responsibilities.
+
+Q: [Medium] A cafe instance assumes its role successfully but is denied a required read. Which document should grant the read action?
+A) Role permissions policy
+B) Account password policy
+C) Role trust policy alone
+ANSWER: A
+EXPLANATION: Successful assumption establishes who is using the role. The role still needs authorization for the target operation.
+
+Q: [Medium] A role issues credentials valid for one hour. An application caches them permanently. What change prevents predictable failures after expiry?
+A) Increase the IAM password length
+B) Use an SDK credential provider that refreshes role credentials
+C) Save the first session token in the AMI
+ANSWER: B
+EXPLANATION: Role credentials expire. A supported provider can retrieve replacement credentials before the current ones become unusable.
+
+Q: [Medium] A project lead may create roles but must set a ceiling on the identity permissions those roles can receive. Which feature fits?
+A) Permissions boundary
+B) Instance profile
+C) User group membership
+ANSWER: A
+EXPLANATION: A boundary limits the permissions identity policies can grant. It supplies no independent allow, so each role still needs its own permissions.
+
+Q: [Medium] A role should be assumable by the EC2 service. Which principal belongs in its trust policy in standard AWS Regions?
+A) The instance's public IPv4 address
+B) s3.amazonaws.com
+C) ec2.amazonaws.com
+ANSWER: C
+EXPLANATION: EC2 assumes the role as a service principal. A network address identifies a location and cannot represent that service in Principal.
+
+Q: [Hard] A user in account A needs to assume a role in account B. Which combination establishes standard cross-account authorization?
+A) B grants the role administrator permissions but trusts only EC2
+B) A grants S3 access and B provides an instance profile
+C) A allows sts:AssumeRole on the role and B trusts the caller
+ANSWER: C
+EXPLANATION: The source account authorizes the user to call AssumeRole. The destination trust policy must also accept that caller.
+
+Q: [Hard] A role policy allows read and write. Its boundary allows read and delete. With no other grants or denies, which actions are effective?
+A) Read only
+B) Read and delete
+C) Read, write and delete
+ANSWER: A
+EXPLANATION: The identity grant and boundary intersect. Write falls outside the ceiling and delete lacks an identity grant.
+
+Q: [Hard] A user can upload objects directly, then assumes a read-only role. Which permissions apply to a request signed using the new role credentials?
+A) The union of the user's and role's grants
+B) The user's upload permission alone
+C) Only the read-only role session permissions
+ANSWER: C
+EXPLANATION: The request is made as the role session. The original user's identity permissions do not carry over into that session.
+
+Q: [Hard] A role allows all actions on a bucket, but the bucket policy explicitly denies that role's delete request. What happens?
+A) The broader role allow wins
+B) The most recently edited policy wins
+C) The delete is denied
+ANSWER: C
+EXPLANATION: An applicable explicit deny overrides an allow. Evaluation depends on matching statements, independent of editing order.
+
+Q: [Hard] A developer can launch EC2 and assume a role personally but cannot assign that existing role to EC2. The profile and trust are correct. Which caller permission should be checked?
+A) iam:PassRole
+B) s3:ListBucket
+C) sts:GetCallerIdentity
+ANSWER: A
+EXPLANATION: Passing a role to a service requires iam:PassRole on the role. Assuming it personally is a separate authorization decision.
+
+Q: [Very Hard / Tricky] An IAM user in the same account receives a bucket policy grant directly to its user ARN. A boundary omits that action but contains no deny. No other restrictions apply. What happens?
+A) The direct user grant can allow access
+B) The bucket policy must be attached to a group
+C) The boundary omission is an explicit deny
+ANSWER: A
+EXPLANATION: A same-account resource grant directly to an IAM user ARN can bypass an implicit boundary denial. An applicable explicit deny would still prevail.
+
+Q: [Very Hard / Tricky] A same-account bucket policy grants access to a role ARN, not a session ARN. The role boundary omits that action. With no other grants, what follows?
+A) The role ARN behaves exactly like a direct session grant
+B) Access is denied by the boundary limit
+C) The trust policy supplies the missing action
+ANSWER: B
+EXPLANATION: A resource grant to the role ARN remains subject to its permissions boundary. Direct grants to particular session principals have different evaluation rules.
+
+Q: [Hard] A contractor should assume a role only when supplying an agreed external ID. Where should the account owner enforce this requirement?
+A) A tag on the contractor's EC2 image
+B) A condition in the role trust policy
+C) An inline policy granting the role S3 access
+ANSWER: B
+EXPLANATION: The external ID is evaluated during role assumption. A trust condition can reject the request before any session receives permissions.

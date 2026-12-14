@@ -1,0 +1,125 @@
+Q: [Easy] Which instance family best suits a modest web application with balanced CPU, memory and networking needs?
+A) General purpose
+B) Memory optimized
+C) Accelerated computing
+ANSWER: A
+EXPLANATION: General purpose instances balance several resources. Specialized families make sense when a particular bottleneck dominates.
+
+Q: [Easy] A video encoder saturates CPUs while using little memory and no GPU. Which family should be evaluated first?
+A) Memory optimized
+B) Storage optimized
+C) Compute optimized
+ANSWER: C
+EXPLANATION: The bottleneck is CPU throughput. Compute optimized instances emphasize processor performance for CPU-bound work.
+
+Q: [Easy] Which purchase option charges for usage without a term commitment or Spot interruption model?
+A) Spot
+B) On-Demand
+C) Reserved Instances
+ANSWER: B
+EXPLANATION: On-Demand suits uncertain short-lived requirements. Reserved pricing requires commitment and Spot uses interruptible spare capacity.
+
+Q: [Medium] An in-memory analytics process spends most of its time swapping to disk. Which family directly addresses the problem?
+A) Memory optimized
+B) Accelerated computing
+C) Compute optimized
+ANSWER: A
+EXPLANATION: The active dataset exceeds available RAM. A larger memory footprint reduces paging and keeps more data available to the process.
+
+Q: [Medium] A disposable indexing job requires extremely high local disk I/O on a large temporary dataset. Which family is designed for this?
+A) General purpose with minimal storage
+B) Storage optimized
+C) Memory optimized
+ANSWER: B
+EXPLANATION: Storage optimized instances emphasize intensive local reads and writes. Disposable data can be regenerated if local disks are lost.
+
+Q: [Medium] A renderer uses GPU-specific libraries to process thousands of parallel operations. Which family is appropriate?
+A) Memory optimized without accelerators
+B) General purpose
+C) Accelerated computing
+ANSWER: C
+EXPLANATION: Accelerated instances offer specialized hardware such as GPUs. Extra system memory cannot execute GPU-specific kernels.
+
+Q: [Medium] A batch queue can retry interrupted work from checkpoints and has flexible deadlines. Which option targets the lowest spare-capacity price?
+A) Spot Instances
+B) On-Demand only
+C) Dedicated Hosts
+ANSWER: A
+EXPLANATION: Spot offers discounts for interruptible capacity. Checkpoints limit lost progress when capacity is reclaimed.
+
+Q: [Medium] Software licensing requires visibility into the physical server's sockets and cores. Which EC2 option should be evaluated?
+A) Dedicated Hosts
+B) A Regional Reserved Instance
+C) A cluster placement group
+ANSWER: A
+EXPLANATION: A Dedicated Host allocates a physical server for the customer's use and exposes host-level placement information relevant to licensing.
+
+Q: [Medium] A small set of critical servers should occupy distinct underlying racks within an AZ. Which placement strategy fits?
+A) Cluster
+B) Spread
+C) Partition with a single partition
+ANSWER: B
+EXPLANATION: Rack-level spread separates individual instances across distinct racks. A single partition provides no separation between those members.
+
+Q: [Medium] A distributed data platform wants groups of nodes on separate sets of racks and can place replicas by group. Which strategy fits?
+A) No placement preference
+B) Partition
+C) Cluster
+ANSWER: B
+EXPLANATION: Partitions isolate rack sets from one another. A topology-aware application can place replicas in different partitions.
+
+Q: [Hard] A tightly coupled simulation slows down when network hops increase. A proposal spreads each node across racks for isolation. Which alternative prioritizes communication speed?
+A) Partition placement across multiple AZs
+B) Separate Regions for adjacent nodes
+C) Cluster placement in one AZ
+ANSWER: C
+EXPLANATION: Cluster placement packs instances close together to improve inter-node communication. The trade-off is greater exposure to a shared failure.
+
+Q: [Hard] A steady compute budget will shift between EC2 families and Regions and eligible Fargate use. Which discount offers this flexibility?
+A) A single Zonal Reserved Instance
+B) An EC2 Instance Savings Plan tied to one family and Region
+C) Compute Savings Plans
+ANSWER: C
+EXPLANATION: Compute Savings Plans apply to eligible usage across these changes in exchange for an hourly spend commitment. The other choices have narrower matching rules.
+
+Q: [Hard] A business needs both an EC2 term discount and reserved capacity for a matching configuration in a particular AZ. Which purchase satisfies both?
+A) Zonal Reserved Instance
+B) Regional Reserved Instance
+C) Compute Savings Plan alone
+ANSWER: A
+EXPLANATION: A Zonal RI includes a capacity reservation in its specified AZ. Regional RIs and Savings Plans provide billing benefits without that capacity guarantee.
+
+Q: [Hard] A steady service needs four workers continuously and up to twenty extra interruptible workers during sales. Which cost strategy matches the two demands?
+A) Commit to the stable four and use Spot for retryable bursts
+B) Use Spot exclusively for the four indispensable workers
+C) Commit to all 24 for the full term
+ANSWER: A
+EXPLANATION: A commitment fits consistently used capacity. Interruptible bursts can use discounted spare capacity without committing to idle workers between sales.
+
+Q: [Hard] An instance averages 5% CPU but memory reaches 95% daily. Which review best avoids a harmful cost cut?
+A) Halve CPU and RAM based only on average CPU
+B) Purchase a long commitment before measuring peaks
+C) Compare memory needs and test a smaller CPU footprint with enough RAM
+ANSWER: C
+EXPLANATION: CPU averages hide memory pressure. Right-sizing should preserve the limiting resource and verify performance under representative peaks.
+
+Q: [Hard] At quoted lab rates, a job needs 100 instance-hours at $0.40 On-Demand. Spot costs $0.16 and retries add 25 hours. What is the saving?
+A) $15
+B) $20
+C) $24
+ANSWER: B
+EXPLANATION: On-Demand costs 100 times $0.40 = $40. Spot costs 125 times $0.16 = $20, leaving $20 in savings after retries.
+
+Q: [Very Hard / Tricky] A plan costs $0.60 each hour for 24 hours. Matching usage consumes that commitment fully for only 12 hours and would otherwise cost $1 per active hour. Which is cheaper for this day?
+A) The plan by $2.40
+B) On-Demand by $2.40
+C) The plan by $4.80
+ANSWER: B
+EXPLANATION: The commitment costs $14.40 even during idle hours. On-Demand costs $12, so the lower active-hour rate loses at this utilization.
+
+Q: [Very Hard / Tricky] A business splits a replicated application into three placement partitions but places every copy of one record in partition 1. What risk remains?
+A) Partition placement guarantees separate Regions
+B) AWS automatically distributes each record over all partitions
+C) Failure of partition 1 can remove every copy of that record
+ANSWER: C
+EXPLANATION: Placement controls instance topology. The application must distribute copies across partitions to benefit from that separation.
