@@ -53,7 +53,7 @@ export default function MotionPreferences({ children }: { children: ReactNode })
     {children}
     <div className="motion-controls" data-preferences onKeyDown={(e) => { e.stopPropagation(); if (e.key === 'Escape') setOpen(false) }}>
       <button className="preferences-trigger" aria-expanded={open} aria-controls="motion-preferences" onClick={() => setOpen(!open)}><SlidersHorizontal size={16} /><span>Preferences</span></button>
-      {open && <section id="motion-preferences" className="preferences-panel" aria-label="Animation preferences">
+      {open && <section id="motion-preferences" className="preferences-panel" aria-label="Preferences">
         <div className="flex items-center justify-between"><h2 className="font-semibold">Make it your space</h2><button aria-label="Close preferences" onClick={() => setOpen(false)}><X size={18} /></button></div>
         <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">A little atmosphere. Your kind of focus.</p>
         <label className="my-5 flex items-center justify-between gap-4 font-medium">Enable animations<input type="checkbox" checked={enabled} onChange={e => setEnabled(e.target.checked)} className="h-5 w-5 accent-indigo-500" /></label>

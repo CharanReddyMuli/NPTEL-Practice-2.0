@@ -125,8 +125,3 @@ html[data-motion="off"] .stat-card:hover, html[data-motion="off"] button:hover, 
 .dark .ambience-stars i { background: #e0e7ff; }
 @keyframes rainfall { from { transform: translate3d(0, -60px, 0) rotate(12deg); } to { transform: translate3d(-100px, calc(100vh + 60px), 0) rotate(12deg); } }
 @keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.7); } 50% { opacity: .85; transform: scale(1.4); } }
-.focus-toggle { padding: 6px 10px; border: 1px solid #818cf860; border-radius: 20px; }
-html[data-focus="on"] .ambience, html[data-focus="on"] .motion-controls, html[data-focus="on"] .theme-toggle { display: none; }
-html[data-focus="on"] .quiz-card { box-shadow: none; }
-html[data-focus="on"] .quiz-card *, html[data-focus="on"] .quiz-card *::after { animation: none !important; transition: none !important; }
-html[data-focus="on"] .quiz-card button:hover { transform: none; }

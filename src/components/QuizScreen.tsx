@@ -5,7 +5,6 @@ import { initialState, quizReducer, shuffle } from '../lib/quiz'
 import type { QuizFile } from '../lib/library'
 import type { Question } from '../types'
 import { recordResult, resumeFor, saveProgress } from '../lib/progress'
-import FocusTimer from './FocusTimer'
 import ResultScreen from './ResultScreen'
 
 interface Props {
@@ -20,7 +19,6 @@ const prepare = (qs: Question[], doShuffle: boolean) => (doShuffle ? shuffle(qs)
 export default function QuizScreen({ file, shuffleOnStart, showExplanations, onExit }: Props) {
   const [saved] = useState(() => resumeFor(file))
   const [review, setReview] = useState(saved?.review ?? false)
-  const [focus, setFocus] = useState(false)
   const [storageOK, setStorageOK] = useState(true)
   const recorded = useRef(false)
   const [state, dispatch] = useReducer(quizReducer, undefined, () => saved?.state ?? initialState(prepare(file.questions, shuffleOnStart)))
@@ -37,10 +35,6 @@ export default function QuizScreen({ file, shuffleOnStart, showExplanations, onE
     }
     setStorageOK(ok)
   }, [file, state, review, finished])
-  useEffect(() => {
-    document.documentElement.dataset.focus = focus && !finished ? 'on' : 'off'
-    return () => { document.documentElement.dataset.focus = 'off' }
-  }, [focus, finished])
   const leave = () => {
     if (storageOK || finished || window.confirm('Progress could not be saved on this device. Leave anyway?')) onExit()
   }
@@ -92,12 +86,6 @@ export default function QuizScreen({ file, shuffleOnStart, showExplanations, onE
   return (
     <main className="flex min-h-screen items-center justify-center px-4 py-8">
       <div data-difficulty={difficulty} className="quiz-card w-full max-w-2xl rounded-2xl border border-gray-200 bg-white p-6 shadow-md dark:border-gray-800 dark:bg-gray-900 sm:p-8">
-        <div className="quiz-toolbar mb-5 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <button onClick={leave} className="text-indigo-600 dark:text-indigo-300">← Save & exit</button>
-          <button aria-pressed={focus} onClick={() => setFocus(!focus)} className="focus-toggle">{focus ? 'Exit focus mode' : 'Focus mode'}</button>
-          <button onClick={() => { if (window.confirm('Start this practice set over? Saved progress for this attempt will be replaced.')) restart(prepare(file.questions, shuffleOnStart), false) }}>Start over</button>
-          <FocusTimer />
-        </div>
         {!storageOK && <p role="status" className="mb-3 text-sm text-amber-600">Storage is unavailable. Keep this tab open to retain progress.</p>}
         {review && <p className="mb-2 text-sm font-semibold text-indigo-500">Mistake review · explanations included</p>}
         <p className="mb-1 truncate text-xs font-medium uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
@@ -143,7 +131,8 @@ export default function QuizScreen({ file, shuffleOnStart, showExplanations, onE
           )}
         </div>
 
-        <div className="mt-6 flex items-center justify-between">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <button onClick={leave} className="text-xs text-indigo-600 dark:text-indigo-300">← Back to library</button>
           <span className="hidden text-xs text-gray-400 dark:text-gray-500 sm:block">Keys: option letter · Enter next · Esc exit</span>
           <button
             onClick={() => dispatch({ type: 'next' })}
