@@ -97,3 +97,49 @@ const general = lib[2].files.map((f) => f.name)
 assert.deepEqual(general, ['Empty', 'Loose'])
 assert.equal(lib[2].files.every((f) => f.errors.length > 0), true) // bad/empty files are flagged, not dropped
 console.log('library tests passed')
+
+// Saved sessions preserve answer locks, ordering, and mistakes across reloads.
+const { difficultyOf, filterFile, saveProgress, resumeFor, recordResult, historyFor } = await import('../src/lib/progress')
+const storage = new Map<string, string>()
+Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+  getItem: (key: string) => storage.get(key) ?? null,
+  setItem: (key: string, value: string) => { storage.set(key, value) },
+} })
+const file = lib[0].files[0]
+let session = initialState([...file.questions].reverse())
+session = quizReducer(session, { type: 'select', label: 'A' })
+assert.equal(session.mistakes.length, 1)
+assert.equal(saveProgress(file, session, false), true)
+assert.deepEqual(resumeFor(file)?.state, session)
+assert.equal(quizReducer(resumeFor(file)!.state, { type: 'select', label: 'D' }).selected, 'A')
+assert.equal(resumeFor({ ...file, questions: file.questions.slice(1) }), null, 'changed content invalidates a saved session')
+const review = quizReducer(session, { type: 'restart', questions: session.mistakes })
+assert.equal(review.questions.length, 1)
+assert.equal(review.mistakes.length, 0)
+saveProgress(file, review, true)
+assert.equal(resumeFor(file)?.review, true)
+assert.equal(quizReducer(review, { type: 'select', label: 'Z' }), review, 'invalid keys do not count as answers')
+const finished = { ...session, finished: true, correct: 3, incorrect: 1 }
+recordResult(file.id, finished)
+recordResult(file.id, { ...finished, correct: 2, incorrect: 2 })
+assert.equal(historyFor(file.id)?.best, 75)
+assert.equal(historyFor(file.id)?.score, 50)
+assert.equal(historyFor(file.id)?.attempts, 2)
+saveProgress(file, finished, false)
+assert.equal(resumeFor(file), null)
+assert.equal(difficultyOf('An easy question'), undefined)
+assert.equal(difficultyOf('[MEDIUM] Tagged question'), 'medium')
+const tagged = { ...file, questions: file.questions.map((q, i) => ({ ...q, text: `${i === 0 ? '[Easy]' : '[Hard]'} ${q.text}` })) }
+assert.equal(filterFile(tagged, 'easy').questions.length, 1)
+assert.equal(filterFile(tagged, 'all'), tagged)
+assert.notEqual(filterFile(tagged, 'easy').id, tagged.id)
+storage.set(`nptel.progress.${file.id}`, '{broken')
+assert.equal(resumeFor(file), null)
+Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+  getItem: () => { throw new Error('Storage blocked') },
+  setItem: () => { throw new Error('Storage full') },
+} })
+assert.equal(resumeFor(file), null)
+assert.equal(saveProgress(file, session, false), false)
+assert.equal(recordResult(file.id, finished), false)
+console.log('Progress, review, filtering, and history tests passed')

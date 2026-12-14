@@ -4,12 +4,12 @@ import {
   ChevronRight,
   FileText,
   FolderOpen,
-  Play,
   Github,
   Linkedin,
   Globe,
 } from 'lucide-react'
-import type { CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
+import { filterFile, historyFor, resumeFor } from '../lib/progress'
 import type { Folder, QuizFile } from '../lib/library'
 
 interface Props {
@@ -79,35 +79,40 @@ function SocialLinks() {
 }
 
 export default function Home(p: Props) {
+  const [search, setSearch] = useState('')
+  const [level, setLevel] = useState('all')
   const current = p.folders.find((f) => f.name === p.folder) ?? p.folders[0]
   const totalFiles = p.folders.reduce((n, f) => n + f.files.length, 0)
   const totalQuestions = p.folders.reduce((n, f) => n + f.files.reduce((m, x) => m + x.questions.length, 0), 0)
 
+  const files = (current?.files ?? []).filter(f => f.name.toLowerCase().includes(search.toLowerCase().trim())).map(f => filterFile(f, level)).filter(f => level === 'all' || f.questions.length > 0)
+
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10">
-      <header className="fade-up flex flex-wrap items-start justify-between gap-4 pr-12">
+    <main className="home-shell mx-auto max-w-6xl px-4 pb-16 pt-24">
+      <header className="fade-up flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">
+          <p className="eyebrow">A LITTLE PRACTICE. A LOT OF POSSIBILITY.</p>
+          <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
             NPTEL Practice
           </h1>
           <p className="mt-1 text-gray-500 dark:text-gray-400">
-            Pick a folder and a week on the right, then practice one question at a time.
+            Find your focus. Build your confidence. One question at a time.
           </p>
         </div>
 
         <SocialLinks />
       </header>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_22rem]">
-        {/* LEFT: options + how to add questions */}
-        <section className="order-2 space-y-6 lg:order-1">
+      <div className="mt-8 grid gap-6 lg:grid-cols-[0.85fr_1.4fr]">
+        {/* Study overview and quiz options */}
+        <section className="order-1 space-y-6">
           <div className="fade-up grid grid-cols-3 gap-3" style={delay(1)}>
             {[
-              ['Folders', p.folders.length],
-              ['Files', totalFiles],
+              ['Subjects', p.folders.length],
+              ['Practice sets', totalFiles],
               ['Questions', totalQuestions],
             ].map(([k, v]) => (
-              <div key={k} className="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
+              <div key={k} className="stat-card rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
                 <div className="text-2xl font-semibold text-indigo-600 dark:text-indigo-400">{v}</div>
                 <div className="text-sm text-gray-500 dark:text-gray-400">{k}</div>
               </div>
@@ -128,29 +133,16 @@ export default function Home(p: Props) {
             </div>
           </div>
 
-          <div className="fade-up rounded-xl border border-gray-200 bg-white p-5 text-sm text-gray-600 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400" style={delay(3)}>
-            <h2 className="font-medium text-gray-900 dark:text-gray-100">Adding your own questions</h2>
-            <p className="mt-2">Put .txt files in folders inside <code className="rounded bg-gray-100 px-1 dark:bg-gray-800">src/questions/</code>, then rebuild. One file = one week.</p>
-            <pre className="mt-3 overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs dark:border-gray-800 dark:bg-gray-950">{`src/questions/
-  Data Structures/
-    Week 1.txt
-    Week 2.txt
-  Python Programming/
-    Week 1.txt`}</pre>
-            <p className="mt-3">Inside each file, use this format:</p>
-            <pre className="mt-2 overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs dark:border-gray-800 dark:bg-gray-950">{`Q: Question text (can span several lines)
-A) First option
-B) Second option
-C) Third option
-ANSWER: B
-EXPLANATION: Optional, can span several lines
-
-Q: Next question...`}</pre>
+          <div className="focus-card fade-up" style={delay(3)}>
+            <span className="eyebrow">YOUR DAILY MOMENT OF FOCUS</span>
+            <h2 className="mt-4 text-3xl font-semibold leading-tight">Small steps.<br /><span className="text-indigo-500 dark:text-indigo-300">Stronger understanding.</span></h2>
+            <p className="mt-4 text-sm leading-7 text-gray-600 dark:text-gray-400">Choose a subject and a practice set. Learn at your pace, explore the explanations, and let every question move you forward.</p>
+            <div className="mt-7 flex flex-wrap gap-2"><span className="focus-pill">Your pace</span><span className="focus-pill">Instant feedback</span><span className="focus-pill">Fresh starts</span></div>
           </div>
         </section>
 
         {/* RIGHT: folder dropdown + files */}
-        <aside className="order-1 self-start lg:order-2 lg:sticky lg:top-6">
+        <aside className="order-2 self-start">
           <div className="fade-up rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900" style={delay(1)}>
             {!current ? (
               <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -159,7 +151,7 @@ Q: Next question...`}</pre>
             ) : (
               <>
                 <label htmlFor="folder" className="mb-1.5 flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300">
-                  <FolderOpen size={16} /> Practice from
+                  <FolderOpen size={16} /> Choose your subject
                 </label>
                 <div className="relative">
                   <select
@@ -175,33 +167,48 @@ Q: Next question...`}</pre>
                   <ChevronDown size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500" />
                 </div>
 
+                <div className="mt-4 space-y-3">
+                  <label className="block text-xs font-medium">Search practice sets<input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search sessions or weeks…" className="mt-1 w-full rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm dark:border-gray-700 dark:bg-gray-950" /></label>
+                  <label className="block text-xs font-medium">Question difficulty<select value={level} onChange={e => setLevel(e.target.value)} className="mt-1 w-full rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm dark:border-gray-700 dark:bg-gray-950"><option value="all">All questions</option><option value="easy">Easy — tagged questions</option><option value="medium">Medium — tagged questions</option><option value="hard">Hard — tagged questions</option></select></label>
+                  {level !== 'all' && <p className="text-xs text-gray-500 dark:text-gray-400">Only [{level}] questions are included. Progress and scores are saved separately for this filter.</p>}
+                </div>
                 <h2 className="mb-2 mt-5 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-                  Files ({current.files.length})
+                  Practice sets ({files.length})
                 </h2>
 
                 {/* key = folder name, so the list re-animates whenever the dropdown changes */}
-                <ul key={current.name} className="space-y-2">
-                  {current.files.map((f, i) => {
+                {!files.length && <p role="status" className="py-8 text-center text-sm text-gray-500 dark:text-gray-400">No practice sets match. Try another search or difficulty.</p>}
+                <ul key={`${current.name}-${level}`} className="grid gap-3 sm:grid-cols-2">
+                  {files.map((f, i) => {
+                    const saved = resumeFor(f)
+                    const history = historyFor(f.id)
+                    const done = saved ? saved.state.correct + saved.state.incorrect : 0
+                    const percent = saved ? Math.round(done / saved.state.questions.length * 100) : history ? 100 : 0
                     const broken = f.errors.length > 0
                     return (
                       <li key={f.id} className="opt-enter" style={delay(i)}>
                         <button
                           disabled={broken}
                           onClick={() => p.onStart(f)}
-                          className="group flex w-full items-center gap-3 rounded-xl border border-gray-200 px-3.5 py-3 text-left transition hover:translate-x-1 hover:border-indigo-400 hover:bg-indigo-50/50 disabled:cursor-not-allowed disabled:border-red-200 disabled:bg-red-50 disabled:hover:translate-x-0 dark:border-gray-800 dark:hover:bg-indigo-950/40 dark:disabled:border-red-900 dark:disabled:bg-red-950/40"
+                          className="group flex h-full w-full items-center gap-3 rounded-xl border border-gray-200 px-3.5 py-3 text-left transition hover:translate-x-1 hover:border-indigo-400 hover:bg-indigo-50/50 disabled:cursor-not-allowed disabled:border-red-200 disabled:bg-red-50 disabled:hover:translate-x-0 dark:border-gray-800 dark:hover:bg-indigo-950/40 dark:disabled:border-red-900 dark:disabled:bg-red-950/40"
                         >
                           <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${broken ? 'bg-red-100 text-red-600 dark:bg-red-900/50' : 'bg-indigo-100 text-indigo-600 dark:bg-indigo-900/50 dark:text-indigo-300'}`}>
                             {broken ? <AlertCircle size={18} /> : <FileText size={18} />}
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate font-medium">{f.name}</span>
+                            <span className="block text-sm font-medium leading-5">{f.name}</span>
                             <span className="block text-xs text-gray-500 dark:text-gray-400">
                               {broken ? `${f.errors.length} format problem${f.errors.length === 1 ? '' : 's'}` : `${f.questions.length} question${f.questions.length === 1 ? '' : 's'}`}
                             </span>
+                            {!broken && <span className="mt-3 block text-xs">
+                              <span className="block font-medium text-indigo-600 dark:text-indigo-300">{saved ? `${saved.review ? 'Resume review' : 'Resume'} · ${done}/${saved.state.questions.length} answered` : history ? 'Completed · Practice again' : 'Start practice'}</span>
+                              <span className="mt-2 block h-1 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700"><span className="block h-full rounded-full bg-indigo-500" style={{ width: `${percent}%` }} /></span>
+                              {history && <span className="mt-2 block leading-5 text-gray-500 dark:text-gray-400">Best {history.best}% · Last {history.score}%<br />{new Date(history.last).toLocaleDateString()} · {history.attempts} attempt{history.attempts === 1 ? '' : 's'}</span>}
+                            </span>}
                           </span>
                           {!broken && (
-                            <span className="flex items-center gap-1 text-xs font-medium text-indigo-600 opacity-0 transition group-hover:opacity-100 dark:text-indigo-300">
-                              <Play size={12} /> Start <ChevronRight size={14} />
+                            <span className="flex items-center gap-1 text-xs font-medium text-indigo-600 opacity-60 transition group-hover:opacity-100 group-focus-visible:opacity-100 dark:text-indigo-300">
+                              <ChevronRight size={16} aria-hidden="true" />
                             </span>
                           )}
                         </button>
@@ -222,6 +229,10 @@ Q: Next question...`}</pre>
           </div>
         </aside>
       </div>
+      <footer className="contribution fade-up">
+        <div><h2 className="font-semibold">Have questions to share?</h2><p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Help the next learner. Add your own questions by making a pull request on GitHub.</p></div>
+        <a href="https://github.com/CharanReddyMuli/NPTEL-Practice-2.0" target="_blank" rel="noopener noreferrer" className="contribute-link"><Github size={18} /> Contribute questions <ChevronRight size={16} /></a>
+      </footer>
     </main>
   )
 }

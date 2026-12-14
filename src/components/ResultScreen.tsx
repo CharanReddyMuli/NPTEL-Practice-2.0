@@ -3,18 +3,22 @@ import type { CSSProperties } from 'react'
 import { Flame, RotateCcw, ArrowLeft } from 'lucide-react'
 import type { QuizState } from '../types'
 import Confetti from './Confetti'
+import { useMotion } from './MotionPreferences'
 
 interface Props {
   title: string
   state: QuizState
   onRestart: () => void
   onBack: () => void
+  onReview: () => void
+  reviewing: boolean
 }
 
 function useCountUp(target: number, ms = 1100) {
+  const motion = useMotion()
   const [value, setValue] = useState(0)
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setValue(target); return }
+    if (!motion) { setValue(target); return }
     let raf = 0
     const t0 = performance.now()
     const tick = (t: number) => {
@@ -24,14 +28,15 @@ function useCountUp(target: number, ms = 1100) {
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [target, ms])
+  }, [target, ms, motion])
   return value
 }
 
 const R = 54
 const CIRC = 2 * Math.PI * R
 
-export default function ResultScreen({ title, state, onRestart, onBack }: Props) {
+export default function ResultScreen({ title, state, onRestart, onBack, onReview, reviewing }: Props) {
+  const motion = useMotion()
   const total = state.questions.length
   const accuracy = total ? Math.round((state.correct / total) * 100) : 0
   const shown = useCountUp(accuracy)
@@ -44,10 +49,10 @@ export default function ResultScreen({ title, state, onRestart, onBack }: Props)
 
   return (
     <main className="flex min-h-screen items-center justify-center px-4 py-8">
-      {accuracy >= 70 && <Confetti />}
+      {motion && accuracy >= 70 && <Confetti />}
       <div className="q-enter w-full max-w-md rounded-2xl border border-gray-200 bg-white p-8 shadow-md dark:border-gray-800 dark:bg-gray-900">
         <p className="truncate text-xs font-medium uppercase tracking-wide text-indigo-600 dark:text-indigo-400">{title}</p>
-        <h2 className="mt-1 text-2xl font-semibold">Quiz complete</h2>
+        <h2 className="mt-1 text-2xl font-semibold">{reviewing ? 'Review complete' : 'Quiz complete'}</h2>
 
         <div className="relative mx-auto mt-6 h-40 w-40">
           <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90">
@@ -78,6 +83,8 @@ export default function ResultScreen({ title, state, onRestart, onBack }: Props)
             <dd className="flex items-center gap-1 font-medium text-orange-500"><Flame size={18} /> {state.bestStreak}</dd>
           </div>
         </dl>
+        {state.mistakes.length > 0 && <button onClick={onReview} className="mt-5 w-full rounded-lg border border-indigo-400 px-4 py-3 font-medium text-indigo-600 dark:text-indigo-300">Review {state.mistakes.length} mistake{state.mistakes.length === 1 ? '' : 's'}</button>}
+        {reviewing && <p className="mt-3 text-center text-xs text-gray-500">Review scores are separate from your practice-set best.</p>}
         <div className="mt-6 flex flex-col gap-2 sm:flex-row">
           <button onClick={onRestart} className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 font-medium text-white hover:bg-indigo-700">
             <RotateCcw size={16} /> Practice Again

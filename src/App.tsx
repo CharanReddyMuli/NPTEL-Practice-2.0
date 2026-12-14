@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/react'
 import Home from './components/Home'
+import MotionPreferences from './components/MotionPreferences'
 import QuizScreen from './components/QuizScreen'
 import ThemeToggle from './components/ThemeToggle'
 import { library } from './lib/questions'
@@ -31,7 +32,7 @@ export default function App() {
 
   if (active) {
     return (
-      <>
+      <MotionPreferences>
         {toggle}
         <QuizScreen
           key={active.id}
@@ -42,11 +43,11 @@ export default function App() {
         />
         <Analytics />
         <SpeedInsights />
-      </>
+      </MotionPreferences>
     )
   }
   return (
-    <>
+    <MotionPreferences>
       {toggle}
       <Home
         folders={library}
@@ -60,6 +61,6 @@ export default function App() {
       />
       <Analytics />
       <SpeedInsights />
-    </>
+    </MotionPreferences>
   )
 }

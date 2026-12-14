@@ -30,6 +30,7 @@ export interface QuizState {
   incorrect: number
   streak: number
   bestStreak: number
+  mistakes: Question[]
   finished: boolean
 }
 
